@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشكل 3-6 متحرك</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151c);--ink:light-dark(#1d2430,#e8edf3);--mute:light-dark(#5b6675,#9aa6b4);--panel:light-dark(#f3f7fb,#18202a);--line:light-dark(#d6dee8,#2c3744);--neg:#3f6fb5;--pos:#e0574a;--f:#2f7de1;--fe:#d64a3c;--w:#1f9d63;--pe:#7a5cc0;--acc:#f2b632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"DejaVu Sans",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:light-dark(#e6f0fb,#14233a);padding:18px 16px 14px;border-bottom:3px solid var(--acc)}
+header div{max-width:1180px;margin:auto}
+h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.15;font-weight:800}
+header p{margin:4px 0 0;color:var(--mute)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tabs button{font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1d2430}
+button:focus-visible,input:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+</style>
+<header><div>
+<h1>الشكل 3-6: كيف يتغيّر فرق الجهد؟</h1>
+<p>شحنة اختبار موجبة (+) نحرّكها بين النقطتين A و B قرب شحنة سالبة (−)</p>
+<div class="tabs">
+<button id="ta" aria-pressed="true">(a) إبعاد الشحنة: من A إلى B</button>
+<button id="tb" aria-pressed="false">(b) تقريب الشحنة: من B إلى A</button>
+</div>
+</div></header>
+
+<style>
+main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.stage,.side>section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+#sv{width:100%;height:auto;display:block}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.ctl button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:4px 16px;border-radius:12px;border:0;background:var(--f);color:#fff;cursor:pointer}
+.ctl button.g{background:var(--line);color:var(--ink)}
+.ctl input{flex:1;min-width:160px;accent-color:var(--acc);height:44px}
+.side{display:grid;gap:14px;align-content:start}
+h2{margin:0 0 6px;font-size:21px}
+ol{margin:0;padding:0 22px 0 0}
+ol li{padding:6px 8px;border-radius:10px;color:var(--mute);}
+ol li.on{background:light-dark(#fff3d1,#3a3015);color:var(--ink);font-weight:700}
+#eq{direction:ltr;text-align:center;font-size:22px;font-weight:700;margin:6px 0}
+#res{text-align:center;font-size:19px;font-weight:700;padding:8px;border-radius:12px;background:var(--bg);border:2px dashed var(--line)}
+#bars{width:100%;height:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute);margin-top:6px}
+.key b{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-inline-end:6px}
+</style>
+<main>
+<div class="stage">
+<svg id="sv" style="direction:ltr" viewBox="0 0 460 440" role="img" aria-label="شحنة اختبار تتحرك بين A و B فوق شحنة سالبة">
+<defs>
