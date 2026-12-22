@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الفيزياء — سرعة الصوت</title>
+<meta name="claude:search" content="مختبر فيزياء افتراضي تفاعلي بالعربية لتجربة سرعة الصوت في الفصل الثالث (الصوت) للصف الثالث الثانوي: أنبوب مغلق في حالة رنين وشوكات رنانة، وحساب الطول الموجي وسرعة الصوت وتصحيح الخطأ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1a1a1a;--mut:#5b6478;--bg:#f6f8fc;--line:#d5dcea;--ok:#e3f6e8;--okb:#7cc293;--no:#fff0dc;--nob:#e8b36b;--acc:#e6efff;--accb:#9db8e8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 60px}
+header{text-align:center;margin:4px 0 8px}
+h1{font-size:22px;margin:2px 0}
+.sub{color:var(--mut);font-size:14px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin:6px 0 10px}
+#tabs button{flex:none;font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+#tabs button.on{background:var(--acc);border-color:var(--accb);font-weight:700}
+.sec{display:none}
+.sec.show{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h2{font-size:18px;margin:0 0 6px}
+.card h3{font-size:16px;margin:10px 0 4px}
+ul{margin:4px 0;padding-inline-start:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:right}
+.chip.sel{background:var(--acc);border-color:var(--accb)}
+.chip.ok{background:var(--ok);border-color:var(--okb)}
+.chip.bad{background:var(--no);border-color:var(--nob)}
+.btn{font:inherit;font-size:15px;border:1.5px solid var(--accb);background:var(--acc);border-radius:99px;padding:6px 18px;cursor:pointer;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec2{background:#fff;border-color:var(--line)}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok);border:1px solid var(--okb)}
+.fb.no{background:var(--no);border:1px solid var(--nob)}
+.fb.info{background:#fffbe6;border:1px solid #e9d98b}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.bad{background:var(--no);border-color:var(--nob)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+#live,#big{direction:ltr}
+svg text{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;fill:#1a1a1a}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 6px;text-align:center}
+th{background:#eef3fb}
+td input{width:84px;font:inherit;font-size:16px;text-align:center;direction:ltr;border:1.5px solid var(--line);border-radius:8px;padding:4px}
+td input.ok{background:var(--ok);border-color:var(--okb)}
+td input.bad{background:var(--no);border-color:var(--nob)}
+td input:disabled{background:#f1f1f1}
+.ord{display:flex;gap:6px;flex-wrap:wrap}
+.step{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;margin:5px 0;cursor:pointer;font-size:15px;text-align:right;font-family:inherit;color:var(--ink);width:100%}
+.step .n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--acc);border:1.5px solid var(--accb);text-align:center;line-height:23px;font-weight:700;font-size:14px}
+.step.ok{background:var(--ok);border-color:var(--okb)}
+.step.bad{background:var(--no);border-color:var(--nob)}
+.slider{width:100%}
+.big{font-size:20px;font-weight:700}
+.cheer{font-size:18px;margin-top:6px}
+.legend{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:0 12px;margin:2px;font-size:14px;background:#fff}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.vap{animation:rise 1.8s infinite;opacity:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mt{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;gap:2px}
+.mt svg{width:100%;height:100px}.mt span{font-size:13px;color:var(--mut)}
+.stl{margin-top:14px!important;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.stl li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;font-size:17px}
+.stl .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-weight:700}
+#cover{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#eef4ff,#fbf6ec);display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px}
+#cover .cv{text-align:center;max-width:760px;width:100%}
+.cvk{font-size:20px;color:var(--mut);margin-top:6px;letter-spacing:1px}
+.cvt{font-size:44px;margin:4px 0 6px;color:#1a1a1a}
+.cvs{font-size:18px;color:var(--mut)}
+.cvn{font-size:19px;margin:14px 0 20px;font-weight:700}
+.cvb{font-size:22px;padding:12px 38px;border-radius:99px}
+#cover svg{background:none!important;border:0!important;border-radius:0!important}
+#cover.hide{display:none}
+.in{width:90px;font:inherit;font-size:16px;text-align:center;direction:ltr;border:1.5px solid var(--line);border-radius:8px;padding:4px}.in.ok{background:var(--ok);border-color:var(--okb)}.in.bad{background:var(--no);border-color:var(--nob)}
+#scene,#wav{direction:ltr}
+td input{width:66px}
+.chip.big2{font-size:16px}
+#scene,#wav{direction:ltr}
+</style>
+</head>
+<body>
+<div id="cover"><div class="cv">
+<svg viewBox="0 -20 760 320" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:100%;max-width:700px;direction:ltr" aria-hidden="true">
+<path d="M20 270 H740" stroke-width="3.5"/>
+<g transform="translate(90,0)"><path d="M0 110 H80 M10 110 V252 Q10 270 28 270 H52 Q70 270 70 252 V110" /><path d="M12 190 H68 V252 Q68 268 52 268 H28 Q12 268 12 252Z" fill="#dbe8ff" stroke="none"/><path d="M10 110 V252 Q10 270 28 270 H52 Q70 270 70 252 V110"/><path d="M22 150 h10 M22 170 h10 M22 190 h10 M22 210 h10 M22 230 h10" stroke-width="1.8"/>
+<path d="M28 40 V210 M52 40 V210" stroke-width="3"/><ellipse cx="40" cy="40" rx="12" ry="4"/></g>
+<g transform="translate(220,-10)"><path d="M10 10 V60 M34 10 V60"/><path d="M10 60 Q22 80 34 60"/><path d="M22 74 V120" /><path d="M-12 36 q-10 16 0 32 M-26 30 q-16 22 0 44 M58 36 q10 16 0 32 M72 30 q16 22 0 44" stroke-width="2.5"/></g>
+<g transform="translate(330,20)"><path d="M0 120 Q50 -20 100 120 T200 120 T300 120" stroke-width="3.5"/><path d="M0 120 H310" stroke-width="1.8" stroke-dasharray="6 6"/></g>
+<g transform="translate(590,150)"><path d="M0 0 h100 v22 h-100Z" fill="#fff"/><path d="M12 0 v10 M26 0 v14 M40 0 v10 M54 0 v14 M68 0 v10 M82 0 v14"/></g>
+<g transform="translate(700,20)"><path d="M0 0 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5Z" stroke-width="2.5"/></g>
+<g transform="translate(40,20)"><path d="M0 0 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4Z" stroke-width="2.5"/></g>
+</svg>
+<div class="cvk">مختبر الفيزياء</div>
+<h1 class="cvt">سرعة الصوت</h1>
+<div class="cvs">الفصل الثالث · الصوت</div>
+<div class="cvn">إعداد المعلمة: أ/ داليه الغامدي</div>
+<button class="btn cvb" id="startBtn">ابدئي التجربة ←</button>
+</div></div>
+<div class="wrap">
+<header>
+<h1>مختبر الفيزياء: سرعة الصوت</h1>
+<div class="sub">الفصل الثالث · الصوت · إعداد المعلمة: أ/ داليه الغامدي</div>
+</header>
+<div id="tabs"></div>
+
+<section class="sec" id="s0">
+<div class="card">
+<h2>مقدمة التجربة</h2>
+<p>إذا وُضعت شوكة رنانة تهتز فوق أنبوب مغلق طوله مناسب، فإن الهواء داخل الأنبوب يهتز بتردد الشوكة نفسه <bdi dir="ltr">f</bdi>. وإذا وُضع أنبوب زجاجي في مخبار كبير مملوء بالماء ومدرّج، يمكن تغيير طول الأنبوب فوق الماء برفعه أو إنزاله. ويحدث أول رنين (أعلى صوت) عندما يساوي طول عمود الهواء ربع الطول الموجي: <bdi dir="ltr">λ = 4L</bdi>، حيث <bdi dir="ltr">L</bdi> المسافة من سطح الماء إلى الطرف المفتوح للأنبوب. ستحددين <bdi dir="ltr">L</bdi> لتحسبي <bdi dir="ltr">λ</bdi>، ثم تحسبين سرعة الصوت.</p>
+<h3>سؤال التجربة</h3>
+<p>كيف تستطيعين استخدام أنبوب مغلق في حالة رنين لتحدّدي سرعة الصوت؟</p>
+<h3>الأهداف</h3>
+<ul>
+<li>تجمعين البيانات وتنظمينها للحصول على نقاط رنين في أنبوب مغلق.</li>
+<li>تقيسين طول أنبوب مغلق في حالة رنين.</li>
+<li>تحللين البيانات لتحددي سرعة الصوت.</li>
+</ul>
+</div>
+<div class="card">
+<h2>توقعكِ قبل التجربة</h2>
+<p>إذا استخدمتِ شوكة ترددها أكبر، فكيف سيكون طول عمود الهواء <bdi dir="ltr">L</bdi> عند الرنين الأول؟ سنقارن توقعكِ بنتيجتكِ.</p>
+<div id="pred"></div>
+</div>
+<div class="row"><button class="btn" data-go="1">التالي: المواد والأدوات ←</button></div>
+</section>
+
+<section class="sec" id="s1">
+<div class="card">
+<h2>المواد والأدوات</h2>
+<div class="mgrid"><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 V56 M36 20 V56" /><path d="M22 56 Q29 68 36 56"/><path d="M29 66 V92"/><path d="M52 20 V70 M66 20 V70" /><path d="M52 70 Q59 82 66 70"/><path d="M59 80 V106"/><path d="M82 20 V60 M96 20 V60" /><path d="M82 60 Q89 72 96 60"/><path d="M89 70 V96"/></svg><b>ثلاث شوكات رنانة</b><span>معلومة التردد</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 14 H80 M44 14 V100 Q44 108 52 108 H68 Q76 108 76 100 V14"/><path d="M44 50 H76" /><path d="M44 50 V100 Q44 108 52 108 H68 Q76 108 76 100 V50" fill="#dbe8ff" stroke="none"/><path d="M44 14 V100 Q44 108 52 108 H68 Q76 108 76 100 V14"/><path d="M44 30 h8 M44 42 h8 M44 54 h8 M44 66 h8 M44 78 h8 M44 90 h8" stroke-width="1.8"/></svg><b>مخبار مدرّج</b><span>سعته 1000 ml</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 16 Q92 58 84 78 A26 26 0 0 1 36 78 Q28 58 60 16Z" fill="#dbe8ff"/></svg><b>ماء</b></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="48" width="100" height="26" rx="2" fill="#fff"/><path d="M22 48 v10 M34 48 v14 M46 48 v10 M58 48 v14 M70 48 v10 M82 48 v14 M94 48 v10"/></svg><b>مسطرة مترية</b></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 96 L80 46"/><rect x="66" y="22" width="40" height="26" rx="6" transform="rotate(45 86 35)" fill="#fff"/></svg><b>مطرقة الشوكات</b><span>مطرقة خاصة</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="48" width="92" height="20" rx="10"/><path d="M34 58 H92" stroke-width="5"/><circle cx="28" cy="58" r="7" fill="#1a1a1a"/><text x="60" y="94" text-anchor="middle" font-size="13" stroke="none" fill="#1a1a1a" font-family="inherit" direction="ltr">°C</text></svg><b>مقياس حرارة</b><span>غير زئبقي</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M46 12 V108 M74 12 V108"/><ellipse cx="60" cy="12" rx="14" ry="4"/><path d="M80 30 h8 M80 90 h8 M84 30 V90" stroke-width="1.8"/><text x="100" y="64" font-size="11" stroke="none" fill="#1a1a1a" font-family="inherit" direction="ltr">40 cm</text></svg><b>أنبوب زجاجي</b><span>طوله 40 cm وقطره 3.5 cm</span></div></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="0">→ السابق</button><button class="btn" data-go="2">التالي: الخطوات ←</button></div>
+</section>
+
+<section class="sec" id="s2">
+<div class="card">
+<h2>خطوات التجربة</h2>
+<ol class="stl"><li><span class="n">1</span><span>املئي المخبار المدرّج بالماء، وقيسي درجة حرارة الغرفة.</span></li><li><span class="n">2</span><span>اختاري شوكة رنانة وسجّلي ترددها، وقيسي قطر الأنبوب الزجاجي <bdi dir="ltr">d</bdi>.</span></li><li><span class="n">3</span><span>ضعي الأنبوب في الماء، واطرقي الشوكة، وأمسكيها فوق فوهة الأنبوب.</span></li><li><span class="n">4</span><span>ارفعي الأنبوب ببطء حتى يعلو الصوت أكثر ما يمكن (الرنين الأول)، وقيسي طول الأنبوب فوق الماء <bdi dir="ltr">L</bdi>.</span></li><li><span class="n">5</span><span>كرّري مع الشوكتين الأخريين (ترددات الثلاث مختلفة).</span></li><li><span class="n">6</span><span>احسبي <bdi dir="ltr">λ = 4L</bdi> ثم <bdi dir="ltr">v = fλ</bdi>، وقارني بالسرعة المقبولة <bdi dir="ltr">v = 331 + 0.60 T</bdi>.</span></li><li><span class="n">7</span><span>صحّحي الطول الموجي: <bdi dir="ltr">λ = 4(L + 0.4d)</bdi> وأعيدي حساب السرعة.</span></li></ol>
+</div>
+<div class="row"><button class="btn sec2" data-go="1">→ السابق</button><button class="btn" data-go="3">التالي: ابدئي التجربة ←</button></div>
+</section>
+
+<section class="sec" id="s3">
+<div class="card">
+<h2>أجري التجربة وسجّلي بياناتكِ</h2>
+<p>١) اضغطي «قيسي درجة الحرارة» و«قيسي القطر». ٢) اختاري شوكة واضغطي «اطرقي الشوكة». ٣) حرّكي شريط الارتفاع (يرفع الأنبوب) حتى يصبح الصوت أعلى ما يمكن، ثم اضغطي «سجّلي الرنين». كرّري مع الشوكات الثلاث.</p>
+<div class="chips" id="forks"></div>
+<svg id="scene" viewBox="0 -40 640 490" role="img" aria-label="طاولة التجربة"></svg>
+<div class="row"><span>ارتفاع الأنبوب <bdi dir="ltr">L</bdi>:</span><input type="range" class="slider" id="lsl" min="5" max="36" step="0.1" value="10" style="flex:1"><span class="big" dir="ltr" id="llab">10.0 cm</span></div>
+<div class="row"><button class="btn" id="bT">🌡️ قيسي درجة الحرارة</button><button class="btn" id="bD">📏 قيسي القطر</button><button class="btn" id="bS">🔔 اطرقي الشوكة</button><button class="btn" id="bR">✔ سجّلي الرنين</button></div>
+<div id="log" class="fb info"></div>
+</div>
+<div class="card">
+<h2>جدول البيانات 2: القياسات والطول الموجي</h2>
+<p>اكتبي الأطوال بوحدة <bdi dir="ltr">m</bdi>. الطول الموجي المحسوب <bdi dir="ltr">λ = 4L</bdi>.</p>
+<div style="overflow-x:auto"><table id="t2"></table></div>
+<button class="btn" id="t2Btn">تحقق من الجدول 2</button>
+<div id="t2Fb"></div>
+</div>
+<div class="card">
+<h2>جدول البيانات 1: السرعة التجريبية والمقبولة</h2>
+<p>السرعة المقبولة <bdi dir="ltr">v = 331 + 0.60 T</bdi>، والتجريبية <bdi dir="ltr">v = fλ</bdi>، والخطأ النسبي = |المقبولة − التجريبية| ÷ المقبولة × 100.</p>
+<div style="overflow-x:auto"><table id="t1"></table></div>
+<button class="btn" id="t1Btn">تحقق من الجدول 1</button>
+<div id="t1Fb"></div>
+</div>
+<div class="card">
+<h2>جدول البيانات 3: بعد التصحيح</h2>
+<p>الطول الموجي المصحّح <bdi dir="ltr">λ = 4(L + 0.4d)</bdi>، ثم السرعة <bdi dir="ltr">v = fλ</bdi>، ثم الخطأ النسبي.</p>
+<div style="overflow-x:auto"><table id="t3"></table></div>
+<button class="btn" id="t3Btn">تحقق من الجدول 3</button>
+<div id="t3Fb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="2">→ السابق</button><button class="btn" data-go="4">التالي: الرسم البياني ←</button></div>
+</section>
+
+<section class="sec" id="s4">
+<div class="card">
+<h2>الرسم البياني: موجة موقوفة في الأنبوب</h2>
+<p>يعرض الرسم اهتزاز الهواء داخل الأنبوب عند الرنين. اضغطي «تشغيل»، أو حرّكي شريط الزمن، أو غيّري رتبة الرنين.</p>
+<div class="chips" id="modes"></div>
+<svg id="wav" viewBox="0 0 640 400" role="img" aria-label="موجة موقوفة"></svg>
+<div class="row"><button class="btn sec2" id="wplay">▶ تشغيل</button><input type="range" id="wsl" min="0" max="6.2832" step="0.02" value="0" style="flex:1"></div>
+<h3>ماذا يمثل كل رمز على الرسم (الرنين الأول)؟</h3>
+<p>اضغطي على اسم الكمية، ثم على الحرف الذي يدل عليها (أ أو ب أو ج). ثم «تحقق».</p>
+<div class="chips" id="wnames"></div>
+<div class="chips" id="wslots"></div>
+<button class="btn" id="wBtn">تحقق</button> <button class="btn sec2" id="wReset">إعادة</button>
+<div id="wFb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="3">→ السابق</button><button class="btn" data-go="5">التالي: الأسئلة ←</button></div>
+</section>
+
+<section class="sec" id="s5">
+<div class="card"><h2>التحليل والاستنتاج والتطبيق</h2><p>أجيبي عن الأسئلة بالترتيب. بعد كل إجابة يظهر لكِ التصحيح والشرح.</p><div id="qs"></div><div id="qres"></div></div>
+<div class="row"><button class="btn sec2" data-go="4">→ السابق</button></div>
+</section>
+</div>
+<script>
+var TABS=['المقدمة','المواد والأدوات','الخطوات','التجربة والبيانات','الرسم البياني','الأسئلة'];
+function $(i){return document.getElementById(i)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[−–—]/g,'-').replace(/[٫,]/g,'.').replace(/\s/g,'');if(s===''||s==='-')return NaN;return Number(s)}
+function L(s){return s.replace(/([A-Za-zΔ|][A-Za-z0-9Δ₀-₉|\-]*(?:[ ]?[=−+][ ]?[A-Za-z0-9Δ₀-₉.]+)*(?:\([A-Za-z0-9₀-₉]+\))?)/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>'})}
+function bd(s){return '<bdi dir="ltr">'+s+'</bdi>'}
+function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+/* nav */
+var secs=[];for(var i=0;i<6;i++)secs.push($('s'+i));
+var tb=$('tabs');
+TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){go(i)};tb.appendChild(b)});
+function go(i){secs.forEach(function(s,k){s.classList.toggle('show',k===i)});Array.prototype.forEach.call(tb.children,function(b,k){b.classList.toggle('on',k===i)});window.scrollTo(0,0);if(i===4)drawW()}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.getAttribute('data-go'))}});
+
+
+var NOTE='';
+/* prediction */
+var pred=null;
+(function(){var box=$('pred');[['less','أقصر'],['same','نفسه'],['more','أطول']].forEach(function(o){
+ var b=document.createElement('button');b.className='opt';b.textContent=o[1];
+ b.onclick=function(){pred=o[0];Array.prototype.forEach.call(box.children,function(x){x.classList.remove('ok')});b.classList.add('ok')};box.appendChild(b)})})();
+/* physics */
+var Troom=22+Math.floor(Math.random()*9)/2;            /* 22 - 26 */
+var D=0.035,vAcc=331+0.6*Troom,vTrue=vAcc+(Math.random()-0.5)*1.6;
+var FORKS=[256,384,512].map(function(f,i){var Lr=vTrue/(4*f)-0.4*D;return {f:f,Lr:Lr*100,rec:null,id:i}});
+var cur=0,tM=false,dM=false,vib=false,Lcm=10,t0=0;
+var forksBox=$('forks');
+FORKS.forEach(function(fk,i){var b=document.createElement('button');b.className='chip';b.id='fk'+i;b.innerHTML='الشوكة '+(i+1)+': '+bd(fk.f+' Hz');b.onclick=function(){cur=i;vib=false;$('bS').textContent='🔔 اطرقي الشوكة';selF();draw()};forksBox.appendChild(b)});
+function selF(){FORKS.forEach(function(fk,i){$('fk'+i).classList.toggle('sel',i===cur);$('fk'+i).classList.toggle('ok',fk.rec!==null&&i!==cur)});log()}
+function loud(){var fk=FORKS[cur];if(!vib)return 0;return 0.06+0.94*Math.exp(-Math.pow((Lcm-fk.Lr)/1.7,2))}
+function log(msg){var h='';FORKS.forEach(function(fk,i){if(fk.rec!==null)h+='الشوكة '+(i+1)+' ('+bd(fk.f+' Hz')+'): L = '+bd(fk.rec.toFixed(1)+' cm')+' ، '});
+ h=(tM?'درجة الحرارة: '+bd(Troom.toFixed(1)+' °C')+' ، ':'')+(dM?'القطر: '+bd('d = 3.5 cm')+' ، ':'')+h;
+ $('log').innerHTML=(h?h+'<br>':'')+(msg||'اضغطي «اطرقي الشوكة» ثم حرّكي الشريط حتى يصبح الصوت أعلى ما يمكن.')}
+var PX=5,WS=240,CX=320;
+function draw(){
+ var fk=FORKS[cur],top=WS-Lcm*PX,bot=top+40*PX,lo=loud(),ph=(performance.now()-t0)/1000;
+ var s='<line x1="30" x2="610" y1="436" y2="436" stroke="#1a1a1a" stroke-width="3"/>';
+ /* cylinder */
+ s+='<path d="M'+(CX-52)+' 150 V420 Q'+(CX-52)+' 436 '+(CX-36)+' 436 H'+(CX+36)+' Q'+(CX+52)+' 436 '+(CX+52)+' 420 V150" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>'
+ +'<path d="M'+(CX-50)+' '+WS+' H'+(CX+50)+' V420 Q'+(CX+50)+' 434 '+(CX+36)+' 434 H'+(CX-36)+' Q'+(CX-50)+' 434 '+(CX-50)+' 420Z" fill="#dbe8ff"/>'
+ +'<line x1="'+(CX-58)+'" x2="'+(CX+58)+'" y1="150" y2="150" stroke="#1a1a1a" stroke-width="2.6"/>';
+ for(var y=WS+20;y<420;y+=40)s+='<line x1="'+(CX-52)+'" x2="'+(CX-40)+'" y1="'+y+'" y2="'+y+'" stroke="#1a1a1a" stroke-width="1.6"/>';
+ s+='<line x1="'+(CX-50)+'" x2="'+(CX+50)+'" y1="'+WS+'" y2="'+WS+'" stroke="#1a1a1a" stroke-width="1.5"/>';
+ /* glass tube: clip below cylinder bottom not needed */
+ s+='<rect x="'+(CX-17)+'" y="'+top+'" width="34" height="'+(bot-top)+'" fill="rgba(255,255,255,.35)" stroke="#1a1a1a" stroke-width="2.4"/>'
+ +'<ellipse cx="'+CX+'" cy="'+top+'" rx="17" ry="4" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<rect x="'+(CX-15)+'" y="'+WS+'" width="30" height="'+(bot-WS)+'" fill="#dbe8ff" opacity=".9"/>'
+ +'<line x1="'+(CX-17)+'" x2="'+(CX+17)+'" y1="'+WS+'" y2="'+WS+'" stroke="#1a1a1a" stroke-width="1.4"/>';
+ /* L arrow */
+ s+='<line x1="'+(CX+80)+'" x2="'+(CX+80)+'" y1="'+top+'" y2="'+WS+'" stroke="#1a1a1a" stroke-width="2"/><line x1="'+(CX+72)+'" x2="'+(CX+88)+'" y1="'+top+'" y2="'+top+'" stroke="#1a1a1a" stroke-width="2"/><line x1="'+(CX+72)+'" x2="'+(CX+88)+'" y1="'+WS+'" y2="'+WS+'" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<text x="'+(CX+94)+'" y="'+((top+WS)/2+5)+'" font-size="15" direction="ltr">L = '+Lcm.toFixed(1)+' cm</text>';
+ if(dM)s+='<line x1="'+(CX-17)+'" x2="'+(CX+17)+'" y1="'+(top-16)+'" y2="'+(top-16)+'" stroke="#1a1a1a" stroke-width="2"/><text x="'+CX+'" y="'+(top-22)+'" text-anchor="middle" font-size="12" direction="ltr">d = 3.5 cm</text>';
+ /* fork */
+ var amp=vib?3.5*Math.cos(ph*34):0,fy=top-46;
+ if(top>60){
+ s+='<g transform="translate('+CX+','+fy+')"><path d="M'+(-9-amp)+' -30 V12 Q'+(-9-amp)+' 20 0 22 Q'+(9+amp)+' 20 '+(9+amp)+' 12 V-30" fill="none" stroke="#1a1a1a" stroke-width="3.4"/><path d="M0 22 V48" stroke="#1a1a1a" stroke-width="3.4"/><text x="26" y="0" font-size="13" direction="ltr">'+fk.f+' Hz</text></g>';
+ if(vib){for(var k=1;k<=3;k++)s+='<path d="M'+(CX-26-k*12)+' '+(fy-10)+' q-8 12 0 24" fill="none" stroke="#1a1a1a" stroke-width="2" opacity="'+(0.15+0.28*lo*(4-k)/3)+'"/><path d="M'+(CX+26+k*12)+' '+(fy-10)+' q8 12 0 24" fill="none" stroke="#1a1a1a" stroke-width="2" opacity="'+(0.15+0.28*lo*(4-k)/3)+'"/>'}}
+ /* thermometer */
+ s+='<g transform="translate(110,300)"><rect x="-6" y="-110" width="12" height="130" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><circle cx="0" cy="22" r="11" fill="#1a1a1a"/><rect x="-2" y="'+(tM?-70:-20)+'" width="4" height="'+(tM?92:42)+'" fill="#1a1a1a"/><text x="0" y="62" text-anchor="middle" font-size="16" font-weight="700" direction="ltr">'+(tM?Troom.toFixed(1)+' °C':'؟')+'</text></g>';
+ /* loudness meter */
+ s+='<g transform="translate(540,80)"><text x="0" y="-12" text-anchor="middle" font-size="14">شدة الصوت</text><rect x="-18" y="0" width="36" height="250" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><rect x="-14" y="'+(246-240*lo)+'" width="28" height="'+(240*lo)+'" rx="5" fill="#bcd3f5" stroke="#1a1a1a" stroke-width="1.5"/><text x="0" y="276" text-anchor="middle" font-size="14">'+(!vib?'لا صوت':lo>0.85?'عالٍ جدًا':lo>0.4?'متوسط':'ضعيف')+'</text></g>';
+ $('scene').innerHTML=s;$('llab').textContent=Lcm.toFixed(1)+' cm'}
+(function loop(){draw();requestAnimationFrame(loop)})();
+$('lsl').oninput=function(){Lcm=+this.value};
+$('bT').onclick=function(){tM=true;log('درجة حرارة الغرفة '+bd(Troom.toFixed(1)+' °C')+'. سجّليها في الجدول.')};
+$('bD').onclick=function(){dM=true;log('قطر الأنبوب '+bd('3.5 cm = 0.035 m')+'. سجّليه في الجدول 2.')};
+$('bS').onclick=function(){vib=!vib;$('bS').textContent=vib?'🔕 أوقفي الشوكة':'🔔 اطرقي الشوكة';log(vib?'الشوكة تهتز. حرّكي الشريط وراقبي شدة الصوت.':'')};
+$('bR').onclick=function(){var fk=FORKS[cur];
+ if(!vib){log('اطرقي الشوكة أولًا ثم ابحثي عن أعلى صوت.');return}
+ if(Math.abs(Lcm-fk.Lr)<=0.6){fk.rec=Lcm;selF();log('تم تسجيل الرنين الأول للشوكة '+(cur+1)+': '+bd('L = '+Lcm.toFixed(1)+' cm')+'. انتقلي إلى شوكة أخرى.')}
+ else log('هذا ليس أعلى صوت. حرّكي الأنبوب قليلًا إلى أعلى وأسفل حتى يصل مؤشر شدة الصوت إلى أعلى ما يمكن، ثم سجّلي.')};
+selF();
+/* tables */
+function mk(id,heads,cols){var t=$(id),h='<tr><th>المحاولة</th>'+heads.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>';
+ [0,1,2].forEach(function(i){h+='<tr><td>'+(i+1)+'</td>'+cols.map(function(c){return '<td><input id="'+c+i+'" inputmode="decimal"></td>'}).join('')+'</tr>'});t.innerHTML=h}
+mk('t2',['تردد الشوكة<br><bdi dir="ltr">f (Hz)</bdi>','القطر<br><bdi dir="ltr">d (m)</bdi>','طول الأنبوب فوق الماء<br><bdi dir="ltr">L (m)</bdi>','الطول الموجي المحسوب<br><bdi dir="ltr">λ (m)</bdi>'],['f2_','d2_','L2_','lam2_']);
+mk('t1',['درجة الحرارة<br><bdi dir="ltr">T (°C)</bdi>','السرعة المقبولة<br><bdi dir="ltr">(m/s)</bdi>','السرعة التجريبية<br><bdi dir="ltr">(m/s)</bdi>','الخطأ النسبي<br><bdi dir="ltr">(%)</bdi>'],['T1_','va1_','ve1_','er1_']);
+mk('t3',['تردد الشوكة<br><bdi dir="ltr">f (Hz)</bdi>','الطول الموجي المصحح<br><bdi dir="ltr">λ (m)</bdi>','السرعة التجريبية المصححة<br><bdi dir="ltr">(m/s)</bdi>','الخطأ النسبي<br><bdi dir="ltr">(%)</bdi>'],['f3_','lc3_','vc3_','er3_']);
+function mark(id,ok){var e=$(id);e.classList.remove('ok','bad');e.classList.add(ok?'ok':'bad')}
+function v(id){return num($(id).value)}
+function rel(a,b,tolr){return Math.abs(a-b)<=Math.max(tolr*Math.abs(b),1e-9)}
+function show(id,bad,miss,ok){var h='';if(bad.length)h+='<div class="fb no"><b>راجعي التالي:</b><ul>'+bad.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div>';
+ if(miss)h+='<div class="fb info">أكملي الخانات الفارغة ثم اضغطي «تحقق».</div>';if(!bad.length&&!miss)h+='<div class="fb ok">'+ok+'</div>';$(id).innerHTML=h}
+function Lm(i){return FORKS[i].rec!==null?FORKS[i].rec/100:NaN}
+function errPct(acc,ex){return Math.abs(acc-ex)/acc*100}
+$('t2Btn').onclick=function(){var bad=[],miss=0;
+ [0,1,2].forEach(function(i){var fk=FORKS[i],n='المحاولة '+(i+1);
+  var f=v('f2_'+i),d=v('d2_'+i),L=v('L2_'+i),lam=v('lam2_'+i);
+  if(isNaN(f))miss++;else{var o=Math.abs(f-fk.f)<=1;mark('f2_'+i,o);if(!o)bad.push(n+': تردد هذه الشوكة '+bd(fk.f+' Hz')+' (انظري اسم الشوكة).')}
+  if(isNaN(d))miss++;else{var o=Math.abs(d-D)<=0.0006;mark('d2_'+i,o);if(!o)bad.push(n+': القطر '+bd('3.5 cm = 0.035 m')+' (حوّلي السنتيمتر إلى متر: اقسمي على 100).')}
+  if(isNaN(L))miss++;else if(isNaN(Lm(i))){mark('L2_'+i,false);bad.push(n+': لم تسجّلي نقطة الرنين لهذه الشوكة بعد.')}else{var o=Math.abs(L-Lm(i))<=0.002;mark('L2_'+i,o);if(!o)bad.push(n+': الطول الذي سجّلتِه '+bd(FORKS[i].rec.toFixed(1)+' cm = '+Lm(i).toFixed(3)+' m')+(L>1?' (الجدول بوحدة m، اقسمي على 100).':'.'))}
+  var Lu=!isNaN(L)?L:Lm(i);
+  if(isNaN(lam))miss++;else if(!isNaN(Lu)){var o=Math.abs(lam-4*Lu)<=0.01;mark('lam2_'+i,o);if(!o)bad.push(n+': λ = 4L = 4 × '+bd(Lu.toFixed(3)+' = '+(4*Lu).toFixed(3)+' m')+' (لأن طول عمود الهواء عند أول رنين = ربع الطول الموجي).')}});
+ show('t2Fb',bad,miss,'ممتاز! الجدول 2 صحيح. انتقلي إلى الجدول 1.')};
+$('t1Btn').onclick=function(){var bad=[],miss=0;
+ [0,1,2].forEach(function(i){var n='المحاولة '+(i+1),f=FORKS[i].f;
+  var T=v('T1_'+i),va=v('va1_'+i),ve=v('ve1_'+i),er=v('er1_'+i),lam=v('lam2_'+i),Lu=Lm(i);
+  if(isNaN(T))miss++;else{var o=Math.abs(T-Troom)<=0.15;mark('T1_'+i,o);if(!o)bad.push(n+': درجة حرارة الغرفة التي قستِها '+bd(Troom.toFixed(1)+' °C')+'.')}
+  var Tu=!isNaN(T)?T:Troom,vac=331+0.6*Tu;
+  if(isNaN(va))miss++;else{var o=Math.abs(va-vac)<=0.3;mark('va1_'+i,o);if(!o)bad.push(n+': السرعة المقبولة = 331 + 0.60 × T = '+bd('331 + 0.60 × '+Tu.toFixed(1)+' = '+vac.toFixed(1)+' m/s')+'.')}
+  var lu=!isNaN(lam)?lam:4*Lu,vex=f*lu,vau=!isNaN(va)?va:vac;
+  if(isNaN(ve))miss++;else if(isNaN(lu)){mark('ve1_'+i,false);bad.push(n+': احسبي λ في الجدول 2 أولًا.')}else{var o=rel(ve,vex,0.01);mark('ve1_'+i,o);if(!o)bad.push(n+': السرعة التجريبية v = f × λ = '+bd(f+' × '+lu.toFixed(3)+' = '+vex.toFixed(1)+' m/s')+'.')}
+  var veu=!isNaN(ve)?ve:vex;
+  if(isNaN(er))miss++;else if(!isNaN(veu)){var e=errPct(vau,veu),o=Math.abs(er-e)<=0.3;mark('er1_'+i,o);if(!o)bad.push(n+': الخطأ النسبي = |المقبولة − التجريبية| ÷ المقبولة × 100 = '+bd('|'+vau.toFixed(1)+' − '+veu.toFixed(1)+'| ÷ '+vau.toFixed(1)+' × 100 = '+e.toFixed(1)+' %')+'.')}});
+ show('t1Fb',bad,miss,'ممتاز! الجدول 1 صحيح. لاحظي أن السرعة التجريبية أقل من المقبولة، وسنعرف السبب في التصحيح.');
+ /* prediction comparison */
+ if(!bad.length&&!miss&&pred){var f1r=FORKS[0].rec,f3r=FORKS[2].rec;
+  if(f1r!==null&&f3r!==null)$('t1Fb').innerHTML+='<div class="fb '+(pred==='less'?'ok':'no')+'">'+(pred==='less'?'توقعكِ صحيح: كلما زاد التردد قصر عمود الهواء عند الرنين (L = '+bd(f3r.toFixed(1)+' cm')+' للشوكة '+bd('512 Hz')+' مقابل '+bd(f1r.toFixed(1)+' cm')+' للشوكة '+bd('256 Hz')+').':'توقعكِ يختلف عن النتيجة: عندما يزداد التردد يقل الطول الموجي، فيقصر عمود الهواء عند الرنين (L = '+bd(f3r.toFixed(1)+' cm')+' للشوكة '+bd('512 Hz')+' مقابل '+bd(f1r.toFixed(1)+' cm')+' للشوكة '+bd('256 Hz')+').')+'</div>'}};
+$('t3Btn').onclick=function(){var bad=[],miss=0;
+ [0,1,2].forEach(function(i){var n='المحاولة '+(i+1),f=FORKS[i].f;
+  var ff=v('f3_'+i),lc=v('lc3_'+i),vc=v('vc3_'+i),er=v('er3_'+i),Lu=Lm(i),lct=4*(Lu+0.4*D);
+  if(isNaN(ff))miss++;else{var o=Math.abs(ff-f)<=1;mark('f3_'+i,o);if(!o)bad.push(n+': التردد '+bd(f+' Hz')+'.')}
+  if(isNaN(lc))miss++;else if(isNaN(Lu)){mark('lc3_'+i,false);bad.push(n+': لم تسجّلي الرنين لهذه الشوكة.')}else{var o=Math.abs(lc-lct)<=0.01;mark('lc3_'+i,o);if(!o)bad.push(n+': λ المصحح = 4(L + 0.4d) = '+bd('4 × ('+Lu.toFixed(3)+' + 0.4 × 0.035) = '+lct.toFixed(3)+' m')+'.')}
+  var lcu=!isNaN(lc)?lc:lct,vct=f*lcu;
+  if(isNaN(vc))miss++;else{var o=rel(vc,vct,0.01);mark('vc3_'+i,o);if(!o)bad.push(n+': السرعة المصححة v = f × λ = '+bd(f+' × '+lcu.toFixed(3)+' = '+vct.toFixed(1)+' m/s')+'.')}
+  var vcu=!isNaN(vc)?vc:vct,vac=331+0.6*Troom;
+  if(isNaN(er))miss++;else{var e=errPct(vac,vcu),o=Math.abs(er-e)<=0.3;mark('er3_'+i,o);if(!o)bad.push(n+': الخطأ النسبي = |'+bd(vac.toFixed(1)+' − '+vcu.toFixed(1))+'| ÷ '+vac.toFixed(1)+' × 100 = '+bd(e.toFixed(1)+' %')+'.')}});
+ show('t3Fb',bad,miss,'ممتاز! بعد التصحيح صار الخطأ النسبي أصغر بكثير، لأن نهاية الموجة تمتد قليلًا خارج فوهة الأنبوب بمقدار 0.4d تقريبًا، فكان الطول الموجي 4L أقل من الحقيقي.')};
+/* standing wave graph */
+var mode=1,wph=0;
+var MODES=[[1,'الرنين الأول: L = λ/4'],[3,'الرنين الثاني: L = 3λ/4'],[5,'الرنين الثالث: L = 5λ/4']];
+(function(){var b=$('modes');MODES.forEach(function(m){var c=document.createElement('button');c.className='chip';c.id='md'+m[0];c.textContent=m[1];c.onclick=function(){mode=m[0];MODES.forEach(function(x){$('md'+x[0]).classList.toggle('sel',x[0]===mode)});drawW()};b.appendChild(c)});$('md1').classList.add('sel')})();
+var WN=[['node','عقدة إزاحة'],['anti','بطن إزاحة'],['len','الطول L (عمود الهواء)']];
+var WTAG=shuf(['أ','ب','ج']);
+function drawW(){
+ var lamPx=240*4/mode*1,Lpx=240*(mode/1),top=40,x0=0; /* L = mode*lam/4 ; scale: first mode L=100px*? */
+ var u=75;                       /* px per quarter-wavelength */
+ Lpx=u*mode;var wy=40+Lpx+10;    /* water surface y */ var topY=40;
+ var cx=320,s='';
+ s+='<rect x="'+(cx-40)+'" y="'+topY+'" width="80" height="'+(Lpx+6)+'" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>';
+ s+='<rect x="'+(cx-40)+'" y="'+(topY+Lpx)+'" width="80" height="'+(wy+30-topY-Lpx)+'" fill="#dbe8ff" stroke="#1a1a1a" stroke-width="2.4"/>';
+ s+='<line x1="'+(cx-40)+'" x2="'+(cx+40)+'" y1="'+(topY+Lpx)+'" y2="'+(topY+Lpx)+'" stroke="#1a1a1a" stroke-width="2.4"/>';
+ var surf=topY+Lpx;
+ /* envelope & wave: x distance from surface xi in [0,Lpx] ; amplitude sin(2π xi/λ) with λ=4u */
+ var env1='',env2='',cur='';
+ for(var i=0;i<=120;i++){var xi=Lpx*i/120,A=Math.sin(2*Math.PI*xi/(4*u)),y=surf-xi;
+  env1+=(i?'L':'M')+(cx+36*A).toFixed(1)+' '+y.toFixed(1)+' ';env2+=(i?'L':'M')+(cx-36*A).toFixed(1)+' '+y.toFixed(1)+' ';
+  cur+=(i?'L':'M')+(cx+36*A*Math.cos(wph)).toFixed(1)+' '+y.toFixed(1)+' '}
+ s+='<path d="'+env1+'" fill="none" stroke="#1a1a1a" stroke-dasharray="5 5" stroke-width="1.4"/><path d="'+env2+'" fill="none" stroke="#1a1a1a" stroke-dasharray="5 5" stroke-width="1.4"/>';
+ s+='<path d="'+cur+'" fill="none" stroke="#1a1a1a" stroke-width="3.4"/>';
+ for(var k=0;k<=mode;k++){var yy=surf-k*u;s+='<circle cx="'+cx+'" cy="'+yy+'" r="4" fill="'+(k%2===0?'#fff':'#1a1a1a')+'" stroke="#1a1a1a" stroke-width="2"/>'}
+ function tag(x,y,k){return '<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="700">'+WTAG[k]+'</text>'}
+ s+=tag(cx+78,surf-2,0)+tag(cx+78,topY+8,1);
+ s+='<line x1="'+(cx+118)+'" x2="'+(cx+118)+'" y1="'+topY+'" y2="'+surf+'" stroke="#1a1a1a" stroke-width="2.4"/><line x1="'+(cx+108)+'" x2="'+(cx+128)+'" y1="'+topY+'" y2="'+topY+'" stroke="#1a1a1a" stroke-width="2.4"/><line x1="'+(cx+108)+'" x2="'+(cx+128)+'" y1="'+surf+'" y2="'+surf+'" stroke="#1a1a1a" stroke-width="2.4"/>'+tag(cx+150,(topY+surf)/2,2);
+ s+='<text x="'+(cx-60)+'" y="'+(topY+14)+'" text-anchor="end" font-size="14">فوهة الأنبوب</text><text x="'+(cx-60)+'" y="'+(surf+16)+'" text-anchor="end" font-size="14">سطح الماء</text>';
+ s+='<text x="'+(cx-60)+'" y="'+(surf+38)+'" text-anchor="end" font-size="13">○ = عقدة</text><text x="'+(cx-60)+'" y="'+(surf+56)+'" text-anchor="end" font-size="13">● = بطن</text>';
+ $('wav').innerHTML=s}
+$('wsl').oninput=function(){wph=+this.value;drawW()};
+var wp=null;
+$('wplay').onclick=function(){if(wp){cancelAnimationFrame(wp);wp=null;$('wplay').textContent='▶ تشغيل';return}
+ $('wplay').textContent='❚❚ إيقاف';var t=null,s0=wph;
+ function st(ts){if(t===null)t=ts;wph=(s0+(ts-t)/1000*3)%(2*Math.PI);$('wsl').value=wph;drawW();wp=requestAnimationFrame(st)}wp=requestAnimationFrame(st)};
+var wPick=null,wMap={},wDone=false;
+function drawWA(){var nb=$('wnames'),sb=$('wslots');nb.innerHTML='';sb.innerHTML='';
+ shuf(WN).forEach(function(n){var b=document.createElement('button');b.className='chip'+(wPick===n[0]?' sel':'');var used=Object.keys(wMap).some(function(k){return wMap[k]===n[0]});b.textContent=n[1]+(used?' ✓':'');b.onclick=function(){if(wDone)return;wPick=n[0];drawWA()};nb.appendChild(b)});
+ ['أ','ب','ج'].forEach(function(t){var b=document.createElement('button');b.className='chip';b.id='ws'+t;var nm=wMap[t];b.textContent=t+(nm?' = '+WN.filter(function(x){return x[0]===nm})[0][1]:'');b.onclick=function(){if(wDone||!wPick)return;Object.keys(wMap).forEach(function(k){if(wMap[k]===wPick)delete wMap[k]});wMap[t]=wPick;wPick=null;drawWA()};sb.appendChild(b)})}
+$('wBtn').onclick=function(){if(Object.keys(wMap).length<3){$('wFb').innerHTML='<div class="fb info">اربطي الأسماء الثلاثة بالحروف أولًا.</div>';return}
+ var key=['node','anti','len'],right={};key.forEach(function(k,i){right[WTAG[i]]=k});var ok=true;
+ ['أ','ب','ج'].forEach(function(t){var o=wMap[t]===right[t];$('ws'+t).classList.add(o?'ok':'bad');if(!o)ok=false});wDone=true;
+ var why={node:'عقدة الإزاحة عند سطح الماء: الهواء هنا لا يستطيع الاهتزاز لأن الماء يغلق الأنبوب.',anti:'بطن الإزاحة عند فوهة الأنبوب المفتوحة: الهواء هنا يهتز بأكبر سعة.',len:'الطول L بين العقدة والبطن يساوي ربع الطول الموجي في الرنين الأول: L = λ/4.'};
+ $('wFb').innerHTML=ok?'<div class="fb ok"><b>صحيح!</b><br>'+key.map(function(k){return why[k]}).join('<br>')+'</div>':'<div class="fb no"><b>الصحيح:</b><br>'+WTAG.map(function(t,i){return t+' = '+why[key[i]]}).join('<br>')+'</div>'};
+$('wReset').onclick=function(){wDone=false;wMap={};wPick=null;$('wFb').innerHTML='';drawWA()};
+/* questions */
+var QS=[
+ {s:'تحدث نقطة الرنين الأولى عندما يكون طول الأنبوب مساويًا λ/4. ما الطولان اللذان يحدث عندهما الرنينان اللاحقان؟',o:['3λ/4 و 5λ/4','λ/2 و λ','2λ/4 و 4λ/4','λ/8 و 3λ/8'],why:'في الأنبوب المغلق تحدث الرنينات عند مضاعفات فردية لربع الطول الموجي: λ/4 ثم 3λ/4 ثم 5λ/4.'},
+ {s:'هل يمكن تعيين موقع آخر لحدوث الرنين إذا كان لديك أنبوب أطول؟',o:['نعم، عند 3λ/4 ثم 5λ/4','لا، الرنين يحدث مرة واحدة فقط','نعم، عند λ/2 فقط','لا، لأن الشوكة تتوقف عن الاهتزاز'],why:'إذا كان الأنبوب أطول من 3λ/4 فيمكن رفعه أكثر لنجد رنينًا ثانيًا عند L = 3λ/4، ثم ثالثًا عند 5λ/4.'},
+ {s:'أيّ النتائج تعطي دقة أكثر لسرعة الصوت؟',o:['المصححة، لأنها تأخذ قطر الأنبوب في الحسبان','غير المصححة، لأنها لا تحتاج إلى قطر','لا فرق بينهما','التي حُسبت بشوكة ترددها أقل فقط'],why:'السرعة المصححة (λ = 4(L + 0.4d)) أدق، لأن نهاية الموجة تمتد قليلًا خارج فوهة الأنبوب بمقدار 0.4d.'},
+ {s:'لماذا يكون طول عمود الهواء عند أول رنين مساويًا ربع الطول الموجي؟',o:['لأن عند سطح الماء عقدة وعند الفوهة بطن، والمسافة بينهما λ/4','لأن عند الفوهة عقدة وعند الماء بطن','لأن الأنبوب مفتوح من الطرفين','لأن الماء يزيد التردد أربع مرات'],why:'الماء يغلق الأنبوب فتتكون عقدة عنده، وتكون الفوهة بطنًا، والمسافة من العقدة إلى أقرب بطن تساوي λ/4.'},
+ {s:'درجة حرارة الغرفة 25 °C. ما السرعة المقبولة للصوت من العلاقة v = 331 m/s + 0.60 T؟',o:['346 m/s','173 m/s','692 m/s','1038 m/s'],why:'v = 331 + 0.60 × 25 = 331 + 15 = 346 m/s.'},
+ {s:'شوكة ترددها 512 Hz ورنين أول عند L = 0.168 m. ما سرعة الصوت التجريبية (بدون تصحيح)؟',o:['344 m/s','86 m/s','688 m/s','1376 m/s'],why:'λ = 4L = 4 × 0.168 = 0.672 m، ثم v = fλ = 512 × 0.672 ≈ 344 m/s.'},
+ {s:'إذا كان d = 0.035 m و L = 0.168 m، فما الطول الموجي المصحح λ = 4(L + 0.4d)؟',o:['0.728 m','0.182 m','1.456 m','2.912 m'],why:'λ = 4 × (0.168 + 0.4 × 0.035) = 4 × (0.168 + 0.014) = 4 × 0.182 = 0.728 m.'},
+ {s:'لماذا تكون السرعة التجريبية قبل التصحيح أقل من السرعة المقبولة؟',o:['لأن البطن يقع خارج الفوهة قليلًا، فيكون 4L أقل من الطول الموجي الحقيقي','لأن الصوت أبطأ داخل الأنبوب الزجاجي','لأن الماء يبطئ الشوكة','لأن تردد الشوكة يتغير عند الرنين'],why:'نهاية الموجة (البطن) تمتد خارج الفوهة بنحو 0.4d، فيكون L أقصر من λ/4 الحقيقي، ويكون λ = 4L أقل من الحقيقي، وكذلك v = fλ.'},
+ {s:'عند استخدام شوكة ترددها أكبر، ماذا يحدث لطول عمود الهواء عند الرنين الأول؟',o:['يقصر','يطول','لا يتغير','يتضاعف'],why:'λ = v / f، فإذا زاد التردد قل الطول الموجي، فيقل L = λ/4.'},
+ {s:'ما العلاقة بين طول الأنبوب المغلق وتردد الرنين الأول له؟',o:['الأنبوب الأقصر يرنّ بتردد أعلى','الأنبوب الأقصر يرنّ بتردد أقل','لا علاقة بينهما','التردد يتناسب طرديًا مع الطول'],why:'f = v ÷ 4L، فكلما قصر الأنبوب زاد تردد الرنين الأول، ولهذا ترددات الأنابيب القصيرة أعلى.'},
+ {s:'لماذا يجب أن تكون ترددات الشوكات الثلاث مختلفة؟',o:['لنحصل على ثلاث نقاط رنين مختلفة نحسب منها السرعة ثلاث مرات','لأن الشوكات المتشابهة لا تصدر صوتًا','لأن سرعة الصوت تتغير بتغير الشوكة','لتزداد درجة حرارة الغرفة'],why:'اختلاف التردد يعطي طولًا موجيًا وطولًا L مختلفًا لكل شوكة، فتتحقق من سرعة الصوت بثلاث محاولات مستقلة.'},
+ {s:'ماذا يحدث لسرعة الصوت في الهواء عند ارتفاع درجة الحرارة؟',o:['تزداد بمقدار 0.60 m/s لكل °C','تقل بمقدار 0.60 m/s لكل °C','لا تتغير','تتضاعف'],why:'من العلاقة v = 331 + 0.60 T تزداد السرعة 0.60 m/s مع كل ارتفاع بدرجة سلسيوس واحدة.'}
+];
+var qi=0,score=0;
+
+
+function renderQ(){
+ var box=$('qs');
+ if(qi>=QS.length){box.innerHTML='';var p=Math.round(100*score/QS.length);$('qres').innerHTML='<div class="fb ok"><div class="big">نتيجتكِ: <bdi dir="ltr">'+score+' / '+QS.length+'</bdi></div><div class="cheer">'+cheer(p)+'</div><button class="btn" id="qre" style="margin-top:8px">إعادة الأسئلة</button></div>';
+  $('qre').onclick=function(){qi=0;score=0;$('qres').innerHTML='';renderQ()};return}
+ var q=QS[qi],opts=shuf(q.o.map(function(t,i){return {t:t,c:i===0}}));
+ var h='<div class="card" style="margin:0"><h3>'+L(q.s)+'</h3>';
+ opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+L(o.t)+'</button>'});
+ h+='<div id="qfb"></div></div>';box.innerHTML=h;
+ var btns=box.querySelectorAll('.opt'),locked=false;
+ btns.forEach(function(b,i){b.onclick=function(){if(locked)return;locked=true;var o=opts[i];
+  btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add('ok')});
+  if(o.c){score++;b.classList.add('ok')}else b.classList.add('bad');
+  $('qfb').innerHTML='<div class="fb '+(o.c?'ok':'no')+'"><b>'+(o.c?'إجابة صحيحة. ':'الإجابة الصحيحة هي المظللة بالأخضر. ')+'</b>'+L(q.why)+'</div><button class="btn" id="nx">'+(qi<QS.length-1?'السؤال التالي':'عرض النتيجة')+'</button>';
+  $('nx').onclick=function(){qi++;renderQ()}}});
+}
+
+function cheer(p){return p>=100?'ما شاء الله! درجة كاملة، أنتِ متميزة 🌟':p>=90?'ممتاز! أنتِ قريبة جدًا من الدرجة الكاملة، واصلي 👏':p>=75?'جيد جدًا! بقي القليل، راجعي الأخطاء وستصلين 💪':p>=50?'أحسنتِ المحاولة! راجعي الأخطاء وأعيدي القسم وستتحسن نتيجتكِ 🌱':'لا تيأسي! كل محاولة تقرّبكِ من التميز، ابدئي بمراجعة الأخطاء ثم أعيدي المحاولة ✨'}
+drawW();drawWA();renderQ();go(0);
+$('startBtn').onclick=function(){$('cover').classList.add('hide');window.scrollTo(0,0)};
+</script>
+</body>
+</html>
