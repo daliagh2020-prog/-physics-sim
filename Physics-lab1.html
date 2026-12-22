@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الفيزياء — التبريد بالتبخر</title>
+<meta name="claude:search" content="مختبر فيزياء افتراضي تفاعلي بالعربية لتجربة التبريد بالتبخر في الفصل الأول (حالات المادة) للصف الثالث الثانوي. تجرب الطالبة الخطوات على طاولة افتراضية بمقياس حرارة رقمي وثلاثة أنواع من الكحول، ثم تسجل البيانات في جدول، وتوصل منحنيات الرسم البياني بأسمائها، وتجيب عن أسئلة اختيار من متعدد مع تصحيح وشرح. ألوان فاتحة ورسم بخطوط سوداء.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1a1a1a;--mut:#5b6478;--bg:#f6f8fc;--line:#d5dcea;--ok:#e3f6e8;--okb:#7cc293;--no:#fff0dc;--nob:#e8b36b;--acc:#e6efff;--accb:#9db8e8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 60px}
+header{text-align:center;margin:4px 0 8px}
+h1{font-size:22px;margin:2px 0}
+.sub{color:var(--mut);font-size:14px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin:6px 0 10px}
+#tabs button{flex:none;font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+#tabs button.on{background:var(--acc);border-color:var(--accb);font-weight:700}
+.sec{display:none}
+.sec.show{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h2{font-size:18px;margin:0 0 6px}
+.card h3{font-size:16px;margin:10px 0 4px}
+ul{margin:4px 0;padding-inline-start:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:right}
+.chip.sel{background:var(--acc);border-color:var(--accb)}
+.chip.ok{background:var(--ok);border-color:var(--okb)}
+.chip.bad{background:var(--no);border-color:var(--nob)}
+.btn{font:inherit;font-size:15px;border:1.5px solid var(--accb);background:var(--acc);border-radius:99px;padding:6px 18px;cursor:pointer;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec2{background:#fff;border-color:var(--line)}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok);border:1px solid var(--okb)}
+.fb.no{background:var(--no);border:1px solid var(--nob)}
+.fb.info{background:#fffbe6;border:1px solid #e9d98b}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.bad{background:var(--no);border-color:var(--nob)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+#live,#big{direction:ltr}
+svg text{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;fill:#1a1a1a}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 6px;text-align:center}
+th{background:#eef3fb}
+td input{width:84px;font:inherit;font-size:16px;text-align:center;direction:ltr;border:1.5px solid var(--line);border-radius:8px;padding:4px}
+td input.ok{background:var(--ok);border-color:var(--okb)}
+td input.bad{background:var(--no);border-color:var(--nob)}
+td input:disabled{background:#f1f1f1}
+.ord{display:flex;gap:6px;flex-wrap:wrap}
+.step{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;margin:5px 0;cursor:pointer;font-size:15px;text-align:right;font-family:inherit;color:var(--ink);width:100%}
+.step .n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--acc);border:1.5px solid var(--accb);text-align:center;line-height:23px;font-weight:700;font-size:14px}
+.step.ok{background:var(--ok);border-color:var(--okb)}
+.step.bad{background:var(--no);border-color:var(--nob)}
+.slider{width:100%}
+.big{font-size:20px;font-weight:700}
+.cheer{font-size:18px;margin-top:6px}
+.legend{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:0 12px;margin:2px;font-size:14px;background:#fff}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.vap{animation:rise 1.8s infinite;opacity:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mt{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;gap:2px}
+.mt svg{width:100%;height:100px}.mt span{font-size:13px;color:var(--mut)}
+.stl{margin-top:14px!important;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.stl li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;font-size:17px}
+.stl .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>مختبر الفيزياء: التبريد بالتبخر</h1>
+<div class="sub">الفصل الأول · حالات المادة · إعداد المعلمة: أ/ داليه الغامدي</div>
+</header>
+<div id="tabs"></div>
+
+<section class="sec" id="s0">
+<div class="card">
+<h2>مقدمة التجربة</h2>
+<p>هل سبق أن سكبتِ كمية صغيرة من الكحول على جلدكِ؟ من المحتمل أنكِ شعرتِ بالبرودة. وقد تعلمتِ أن هذه البرودة تكون نتيجة التبخر. ستختبرين في هذه التجربة المعدلات التي تتبخر بها أنواع مختلفة من الكحول، وستستنتجين من ملاحظاتكِ الشدة النسبية لقوى التماسك في كل نوع.</p>
+<h3>سؤال التجربة</h3>
+<p>ما الفرق بين معدلات تبخر أنواع مختلفة من الكحول؟ وما أوجه الشبه بينها؟</p>
+<h3>الأهداف</h3>
+<ul>
+<li>تجمعين البيانات حول تبخر أنواع مختلفة من الكحول وتنظمينها.</li>
+<li>تقارنين بين معدلات تبخر أنواع مختلفة من الكحول.</li>
+<li>تحللين سبب تبخر بعض الأنواع بمعدل أكبر من غيرها.</li>
+<li>تستنتجين العلاقة بين قوى التماسك ومعدلات التبخر.</li>
+</ul>
+</div>
+<div class="card">
+<h2>توقعكِ قبل التجربة</h2>
+<p>أي أنواع الكحول الثلاثة تتوقعين أن يبرّد مقياس الحرارة أكثر؟ سنقارن توقعكِ بنتيجتكِ في النهاية.</p>
+<div id="pred"></div>
+</div>
+<div class="row"><button class="btn" data-go="1">التالي: المواد والأدوات ←</button></div>
+</section>
+
+<section class="sec" id="s1">
+<div class="card">
+<h2>المواد والأدوات</h2>
+<div class="mgrid"><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="10" width="28" height="14" rx="3" fill="#fff"/><path d="M48 24 V36 Q30 44 30 62 V104 Q30 110 36 110 H84 Q90 110 90 104 V62 Q90 44 72 36 V24"/><path d="M31 74 H89" stroke-dasharray="5 4"/><rect x="40" y="82" width="40" height="22" rx="3"/><text x="60" y="98" text-anchor="middle" font-size="13" stroke="none" fill="#1a1a1a" font-family="inherit">CH₃OH</text></svg><b>ميثانول</b><span>كحول الميثيل</span></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="10" width="28" height="14" rx="3" fill="#fff"/><path d="M48 24 V36 Q30 44 30 62 V104 Q30 110 36 110 H84 Q90 110 90 104 V62 Q90 44 72 36 V24"/><path d="M31 74 H89" stroke-dasharray="5 4"/><rect x="40" y="82" width="40" height="22" rx="3"/><text x="60" y="98" text-anchor="middle" font-size="13" stroke="none" fill="#1a1a1a" font-family="inherit">C₂H₅OH</text></svg><b>إيثانول</b><span>كحول إيثيلي</span></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="10" width="28" height="14" rx="3" fill="#fff"/><path d="M48 24 V36 Q30 44 30 62 V104 Q30 110 36 110 H84 Q90 110 90 104 V62 Q90 44 72 36 V24"/><path d="M31 74 H89" stroke-dasharray="5 4"/><rect x="40" y="82" width="40" height="22" rx="3"/><text x="60" y="98" text-anchor="middle" font-size="13" stroke="none" fill="#1a1a1a" font-family="inherit">C₃H₇OH</text></svg><b>2-بروبانول</b><span>كحول إيزوبروبيلي</span></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="48" width="92" height="20" rx="10"/><path d="M34 58 H92" stroke-width="5"/><circle cx="28" cy="58" r="7" fill="#1a1a1a"/><path d="M40 48 v6 M52 48 v6 M64 48 v6 M76 48 v6 M88 48 v6" stroke-width="2"/><text x="60" y="94" text-anchor="middle" font-size="13" stroke="none" fill="#1a1a1a" font-family="inherit" direction="ltr">°C</text></svg><b>مقياس حرارة غير زئبقي</b></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="28" width="60" height="60" rx="2" fill="#fff"/><path d="M30 28 L90 88 M30 88 L90 28" stroke-dasharray="3 5" stroke-width="1.5"/><text x="60" y="108" text-anchor="middle" font-size="12" stroke="none" fill="#1a1a1a" font-family="inherit" direction="ltr">2.5 × 2.5 cm</text></svg><b>ورق ترشيح</b><span>ثلاث قطع</span></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="46" cy="58" rx="26" ry="18"/><ellipse cx="46" cy="58" rx="19" ry="11"/><ellipse cx="76" cy="66" rx="24" ry="16"/><ellipse cx="76" cy="66" rx="17" ry="9"/></svg><b>رباطات مطاطية</b><span>صغيرة</span></div><div class="mt"><svg viewBox="0 0 120 120" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="60" r="34"/><circle cx="56" cy="60" r="16"/><path d="M88 74 L112 86 L104 98 L84 86" fill="#fff"/></svg><b>شريط لاصق</b><span>قطعتان</span></div></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="0">→ السابق</button><button class="btn" data-go="2">التالي: الخطوات ←</button></div>
+</section>
+
+<section class="sec" id="s2">
+<div class="card">
+<h2>خطوات التجربة</h2>
+<ol class="stl"><li><span class="n">1</span><span>لفّي مقياس الحرارة بورق الترشيح وثبّتيه برباط مطاطي.</span></li><li><span class="n">2</span><span>ضعي المقياس في إناء الميثانول، واقرئي <bdi dir="ltr">T₁</bdi> بعد دقيقة.</span></li><li><span class="n">3</span><span>ثبّتيه بالشريط اللاصق على حافة الطاولة وطرفه يبرز نحو <bdi dir="ltr">5 cm</bdi>.</span></li><li><span class="n">4</span><span>اقرئي <bdi dir="ltr">T₂</bdi> بعد 4 دقائق.</span></li><li><span class="n">5</span><span>أزيلي الرباط وتخلّصي من الورقة.</span></li><li><span class="n">6</span><span>كرّري الخطوات مع الإيثانول، ثم مع الإيزوبروبانول.</span></li></ol>
+</div>
+<div class="row"><button class="btn sec2" data-go="1">→ السابق</button><button class="btn" data-go="3">التالي: ابدئي التجربة ←</button></div>
+</section>
+
+<section class="sec" id="s3">
+<div class="card">
+<h2>أجري التجربة وسجّلي بياناتكِ</h2>
+<p>ابدئي بالميثانول. نفّذي الخطوات بالأزرار بالترتيب، ثم حرّكي شريط الزمن وراقبي قراءة مقياس الحرارة. بعد انتهاء كل نوع يُفتح النوع التالي.</p>
+<div class="chips" id="liqTabs"></div>
+<svg id="scene" viewBox="0 0 640 330" role="img" aria-label="طاولة التجربة">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1a1a1a" stroke-width="1"/></pattern></defs>
+<path d="M40 250 H480 V266 H40 Z" fill="#f3efe6" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="70" y1="266" x2="70" y2="318" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="450" y1="266" x2="450" y2="318" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M125 175 V250 H235 V175" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<rect id="liqFill" x="127" y="205" width="106" height="43" fill="#dbe8ff"/>
+<text id="liqName" x="180" y="244" text-anchor="middle" font-size="13">الميثانول</text>
+<rect x="432" y="244" width="40" height="8" fill="#f3efe6" stroke="#1a1a1a" stroke-width="1.5" id="tape" style="opacity:0"/>
+<text x="560" y="300" text-anchor="middle" font-size="12" id="cmLbl" direction="ltr" style="opacity:0">5 cm</text>
+<g id="probe" style="transform:translate(340px,250px);transition:transform .9s ease">
+ <path id="wire" d="M0 -70 Q0 -104 46 -112" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+ <rect x="-5" y="-70" width="10" height="70" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+ <rect id="paper" x="-9" y="-32" width="18" height="32" fill="url(#hatch)" stroke="#1a1a1a" stroke-width="1.4" style="opacity:0"/>
+ <rect x="-10" y="-22" width="20" height="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.2" id="band" style="opacity:0"/>
+ <g id="vapors" style="opacity:0"><path class="vap" d="M-14 -16 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><path class="vap" style="animation-delay:.6s" d="M14 -16 q4 -6 0 -12 q-4 -6 0 -12" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><path class="vap" style="animation-delay:1.2s" d="M0 -34 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#1a1a1a" stroke-width="1.2"/></g>
+ <g id="disp"><rect x="46" y="-140" width="104" height="52" rx="6" fill="#f4f7ee" stroke="#1a1a1a" stroke-width="2"/><text id="rd" x="98" y="-106" text-anchor="middle" font-size="24" font-weight="700" direction="ltr">--.- °C</text></g>
+</g>
+</svg>
+<div class="row"><button class="btn" id="b1">1) غلّفي المقياس بورق الترشيح</button><button class="btn" id="b2">2) ضعيه في الإناء</button><button class="btn" id="b3">3) ثبّتيه على حافة الطاولة</button></div>
+<div class="row"><span class="legend">الزمن:</span><input type="range" class="slider" id="tsl" min="0" max="1" step="0.05" value="0" style="flex:1"><span class="big" id="tlab" dir="ltr">0.0 min</span><button class="btn sec2" id="play">▶ تشغيل</button></div>
+<div id="simMsg" class="fb info"></div>
+</div>
+
+
+<div class="card">
+<h2>جدول البيانات</h2>
+<p>اكتبي القراءات التي رأيتِها على مقياس الحرارة (بدقة جزء من عشرة)، ثم احسبي <bdi dir="ltr">ΔT = T₂ − T₁</bdi>. يُفتح كل صف بعد أن تنهي تجربة ذلك النوع.</p>
+<table>
+<tr><th>السائل</th><th><bdi dir="ltr">T₁ (°C)</bdi></th><th><bdi dir="ltr">T₂ (°C)</bdi></th><th><bdi dir="ltr">ΔT (°C)</bdi></th></tr>
+<tr><td>الكحول الميثيلي</td><td><input id="t1_0" inputmode="decimal" disabled></td><td><input id="t2_0" inputmode="decimal" disabled></td><td><input id="dt_0" inputmode="decimal" disabled></td></tr>
+<tr><td>الكحول الإيثيلي</td><td><input id="t1_1" inputmode="decimal" disabled></td><td><input id="t2_1" inputmode="decimal" disabled></td><td><input id="dt_1" inputmode="decimal" disabled></td></tr>
+<tr><td>الكحول الإيزوبروبيلي</td><td><input id="t1_2" inputmode="decimal" disabled></td><td><input id="t2_2" inputmode="decimal" disabled></td><td><input id="dt_2" inputmode="decimal" disabled></td></tr>
+</table>
+<button class="btn" id="tabBtn">تحقق من الجدول</button>
+<div id="tabFb"></div>
+</div>
+<div class="card">
+<h2>منحنى درجة الحرارة مع الزمن</h2>
+<svg id="live" viewBox="0 0 640 230" role="img" aria-label="منحنى مباشر"></svg>
+</div>
+<div class="card">
+<h2>الكتلة المولية</h2>
+<p>استخدمي الصيغ الكيميائية لحساب الكتلة المولية لكل كحول بوحدة <bdi dir="ltr">g/mol</bdi> (الكتل الذرية: <bdi dir="ltr">C = 12 ، H = 1 ، O = 16</bdi>).</p>
+<table>
+<tr><th>الكحول</th><th>الصيغة</th><th>الكتلة المولية</th></tr>
+<tr><td>الميثانول</td><td><bdi dir="ltr">CH₃OH</bdi></td><td><input id="m_0" inputmode="decimal"></td></tr>
+<tr><td>الإيثانول</td><td><bdi dir="ltr">C₂H₅OH</bdi></td><td><input id="m_1" inputmode="decimal"></td></tr>
+<tr><td>الإيزوبروبانول</td><td><bdi dir="ltr">C₃H₇OH</bdi></td><td><input id="m_2" inputmode="decimal"></td></tr>
+</table>
+<button class="btn" id="mBtn">تحقق</button>
+<div id="mFb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="2">→ السابق</button><button class="btn" data-go="4">التالي: الرسم البياني ←</button></div>
+</section>
+
+<section class="sec" id="s4">
+<div class="card">
+<h2>الرسم البياني</h2>
+<p>الرسم يعرض منحنيات التجارب الثلاث لقراءاتكِ. اضغطي «تشغيل» لتتحرك المنحنيات، أو حرّكي الشريط بنفسكِ.</p>
+<svg id="big" viewBox="0 0 640 330" role="img" aria-label="الرسم البياني للأنواع الثلاثة"></svg>
+<div class="row"><button class="btn sec2" id="gplay">▶ تشغيل</button><input type="range" id="gsl" min="0" max="5" step="0.05" value="5" style="flex:1"><span class="big" dir="ltr" id="glab">5.0 min</span></div>
+<h3>أي منحنى يخص أي سائل؟</h3>
+<p>اضغطي على اسم سائل، ثم على حرف المنحنى الذي تظنين أنه له (أ أو ب أو ج). ثم «تحقق».</p>
+<div class="chips" id="gnames"></div>
+<div class="chips" id="gslots"></div>
+<button class="btn" id="gBtn">تحقق</button> <button class="btn sec2" id="gReset">إعادة</button>
+<div id="gFb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="3">→ السابق</button><button class="btn" data-go="5">التالي: الأسئلة ←</button></div>
+</section>
+
+<section class="sec" id="s5">
+<div class="card"><h2>الاستنتاج والتطبيق</h2><p>أجيبي عن الأسئلة بالترتيب. بعد كل إجابة يظهر لكِ التصحيح والشرح.</p><div id="qs"></div><div id="qres"></div></div>
+<div class="row"><button class="btn sec2" data-go="4">→ السابق</button></div>
+</section>
+</div>
+<script>
+var TABS=['المقدمة','المواد والأدوات','الخطوات','التجربة والبيانات','الرسم البياني','الأسئلة'];
+function $(i){return document.getElementById(i)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[−–—]/g,'-').replace(/[٫,]/g,'.').replace(/\s/g,'');if(s===''||s==='-')return NaN;return Number(s)}
+function L(s){return s.replace(/([A-Za-zΔ|][A-Za-z0-9Δ₀-₉|\-]*(?:[ ]?[=−+][ ]?[A-Za-z0-9Δ₀-₉.]+)*(?:\([A-Za-z0-9₀-₉]+\))?)/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>'})}
+function bd(s){return '<bdi dir="ltr">'+s+'</bdi>'}
+function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+/* nav */
+var secs=[];for(var i=0;i<6;i++)secs.push($('s'+i));
+var tb=$('tabs');
+TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){go(i)};tb.appendChild(b)});
+function go(i){secs.forEach(function(s,k){s.classList.toggle('show',k===i)});Array.prototype.forEach.call(tb.children,function(b,k){b.classList.toggle('on',k===i)});window.scrollTo(0,0);if(i===4)drawBig()}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.getAttribute('data-go'))}});
+/* generic multi-select */
+function multi(box,items,btn,fbBox,okMsg){
+ var sel={};
+ items=shuf(items);
+ items.forEach(function(it,i){var c=document.createElement('button');c.className='chip';c.textContent=it.t;c.onclick=function(){if(c.disabled)return;sel[i]=!sel[i];c.classList.toggle('sel',!!sel[i])};box.appendChild(c);it.el=c});
+ btn.onclick=function(){
+  var wrong=[],miss=[];
+  items.forEach(function(it,i){var s=!!sel[i];it.el.classList.remove('sel');
+   if(s&&it.ok){it.el.classList.add('ok')}
+   else if(s&&!it.ok){it.el.classList.add('bad');wrong.push(it)}
+   else if(!s&&it.ok){it.el.classList.add('ok');miss.push(it)}});
+  var h='';
+  if(!wrong.length&&!miss.length)h='<div class="fb ok">'+okMsg+'</div>';
+  else{
+   h='<div class="fb no">';
+   if(wrong.length){h+='<b>اختيارات غير صحيحة:</b><ul>'+wrong.map(function(w){return '<li>'+w.t+': '+w.why+'</li>'}).join('')+'</ul>'}
+   if(miss.length){h+='<b>نسيتِ اختيار:</b><ul>'+miss.map(function(w){return '<li>'+w.t+(w.why?' — '+w.why:'')+'</li>'}).join('')+'</ul>'}
+   h+='الأخضر هو الصحيح، والبرتقالي لا يلزمنا.</div>';
+  }
+  fbBox.innerHTML=h;
+  items.forEach(function(it){it.el.disabled=true});btn.disabled=true;
+ };
+}
+var predPick=null;
+(function(){
+ var box=$('pred');
+ [['meth','الميثانول (كحول الميثيل)'],['eth','الإيثانول (كحول إيثيلي)'],['iso','2-بروبانول (كحول إيزوبروبيلي)']].forEach(function(o){
+  var b=document.createElement('button');b.className='opt';b.textContent=o[1];
+  b.onclick=function(){predPick=o[0];Array.prototype.forEach.call(box.children,function(x){x.classList.remove('ok')});b.classList.add('ok')};
+  box.appendChild(b)})
+})();
+/* simulation data */
+var base=22+Math.floor(Math.random()*7)/2;   /* 22 - 25 */
+var LIQ=[
+ {id:'meth',name:'الميثانول',full:'الميثانول (كحول الميثيل)',off:0,drop:11.0,tau:1.5,dash:'',M:32,col:'#1a1a1a'},
+ {id:'eth',name:'الإيثانول',full:'الإيثانول (كحول إيثيلي)',off:0.2,drop:8.0,tau:1.8,dash:'9 5',M:46},
+ {id:'iso',name:'الإيزوبروبانول',full:'2-بروبانول (كحول إيزوبروبيلي)',off:-0.1,drop:5.0,tau:2.1,dash:'2 5',M:60}];
+LIQ.forEach(function(l){l.T1=Math.round((base+l.off)*10)/10;l.T2=Math.round((l.T1-l.drop)*10)/10});
+function Tof(l,t){if(t<=1)return l.T1;var k=(1-Math.exp(-(t-1)/l.tau))/(1-Math.exp(-4/l.tau));return l.T1-l.drop*k}
+var ST=LIQ.map(function(){return {stage:0,t:0,done:false}});
+var cur=0;
+/* axes */
+var YMIN=Math.floor(base-13),YMAX=Math.ceil(base+1.5);
+function plot(svg,w,h,curves,tmax,cursor,labels){
+ var L=62,R=w-18,Tp=16,B=h-38;
+ function X(t){return L+(R-L)*t/5}function Y(v){return B-(B-Tp)*(v-YMIN)/(YMAX-YMIN)}
+ var s='';
+ for(var y=YMIN;y<=YMAX;y+=2){s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#e3e8f2"/><text x="'+(L-8)+'" y="'+(Y(y)+5)+'" text-anchor="end" font-size="13">'+y+'</text>'}
+ for(var t=0;t<=5;t++){s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+Tp+'" y2="'+B+'" stroke="#eef1f7"/><text x="'+X(t)+'" y="'+(B+18)+'" text-anchor="middle" font-size="13">'+t+'</text>'}
+ s+='<path d="M'+L+' '+Tp+' V'+B+' H'+R+'" fill="none" stroke="#1a1a1a" stroke-width="2"/>';
+ s+='<text x="'+((L+R)/2)+'" y="'+(h-6)+'" text-anchor="middle" font-size="14">الزمن (min)</text>';
+ s+='<text transform="translate(14 '+((Tp+B)/2)+') rotate(-90)" text-anchor="middle" font-size="14">درجة الحرارة (°C)</text>';
+ curves.forEach(function(c){
+  var d='',n=Math.max(2,Math.round(tmax*40));
+  for(var i=0;i<=n;i++){var t=tmax*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(Tof(c.l,t)).toFixed(1)+' '}
+  s+='<path d="'+d+'" fill="none" stroke="#1a1a1a" stroke-width="3" '+(c.l.dash?'stroke-dasharray="'+c.l.dash+'"':'')+'/>';
+  if(labels){var te=Math.min(5,tmax);s+='<circle cx="'+X(te)+'" cy="'+Y(Tof(c.l,te))+'" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="'+X(te)+'" y="'+(Y(Tof(c.l,te))+6)+'" text-anchor="middle" font-size="16" font-weight="700">'+c.tag+'</text>'}
+  else if(cursor){var tt=Math.min(tmax,cursor);s+='<circle cx="'+X(tt)+'" cy="'+Y(Tof(c.l,tt))+'" r="5" fill="#1a1a1a"/>'}
+ });
+ if(cursor!==undefined&&labels&&cursor<5){s+='<line x1="'+X(cursor)+'" x2="'+X(cursor)+'" y1="'+Tp+'" y2="'+B+'" stroke="#1a1a1a" stroke-dasharray="3 4"/>'}
+ svg.innerHTML=s;
+}
+/* sim UI */
+var lt=$('liqTabs');
+LIQ.forEach(function(l,i){var b=document.createElement('button');b.className='chip';b.textContent=l.full;b.onclick=function(){if(i>0&&!ST[i-1].done)return;cur=i;refresh()};lt.appendChild(b)});
+var probe=$('probe'),tsl=$('tsl');
+var POS={0:'translate(340px,250px) rotate(0deg)',1:'translate(340px,250px) rotate(0deg)',2:'translate(180px,240px) rotate(0deg)',3:'translate(526px,240px) rotate(-90deg)'};
+function msg(h,c){var m=$('simMsg');m.className='fb '+(c||'info');m.innerHTML=h}
+function refresh(){
+ var s=ST[cur],l=LIQ[cur];
+ Array.prototype.forEach.call(lt.children,function(b,i){b.classList.toggle('sel',i===cur);b.classList.toggle('ok',ST[i].done);b.style.opacity=(i>0&&!ST[i-1].done&&!ST[i].done)?'.45':'1'});
+ $('liqName').textContent=l.name;
+ probe.style.transform=POS[s.stage];
+ $('paper').style.opacity=s.stage>=1?1:0;$('band').style.opacity=s.stage>=1?1:0;
+ $('tape').style.opacity=s.stage>=3?1:0;$('cmLbl').style.opacity=s.stage>=3?1:0;
+ $('wire').setAttribute('d',s.stage===3?'M0 -70 Q22 -108 72 -114':'M0 -70 Q0 -104 46 -112');
+ $('disp').setAttribute('transform',s.stage===3?'rotate(90 98 -114)':'');
+ $('vapors').style.opacity=(s.stage===3&&s.t>1.05)?1:0;
+ $('b1').disabled=s.stage!==0;$('b2').disabled=s.stage!==1;$('b3').disabled=!(s.stage===2&&s.t>=1);
+ tsl.disabled=s.stage<2||(s.stage===3&&s.done&&false);
+ tsl.min=s.stage===3?1:0;tsl.max=s.stage===3?5:1;
+ if(s.stage<2)s.t=0;
+ if(s.stage===2&&s.t>1)s.t=1;if(s.stage===3&&s.t<1)s.t=1;
+ tsl.value=s.t;$('tlab').textContent=f1(s.t)+' min';
+ var rd=s.stage<2?base:Tof(l,s.t);
+ $('rd').textContent=f1(rd)+' °C';
+ $('play').disabled=s.stage<2;$('play').textContent=playing?'⏸ إيقاف':'▶ تشغيل';
+ plot($('live'),640,230,s.stage>=2?[{l:l}]:[],s.stage>=2?Math.max(0.05,s.t):0.05,s.stage>=2?s.t:undefined,false);
+ if(s.stage===0)msg('نفّذي الخطوة الأولى: غلّفي مقياس الحرارة بورق الترشيح.');
+ else if(s.stage===1)msg('الآن ضعي المقياس المغطى في إناء '+l.name+'.');
+ else if(s.stage===2)msg(s.t<1?'حرّكي شريط الزمن أو اضغطي تشغيل حتى تمر دقيقة واحدة ('+bd('1.0 min')+')، ثم اقرئي <b>T₁</b> من الشاشة.':'مرت دقيقة. اقرئي <b>T₁</b> من الشاشة واكتبيها في الجدول لاحقًا. ثم ثبّتي المقياس على حافة الطاولة.','info');
+ else if(s.stage===3&&!s.done)msg('الحرارة تنخفض لأن الكحول يتبخر من الورقة. حرّكي الشريط حتى '+bd('5.0 min')+' ثم اقرئي <b>T₂</b>.');
+ else if(s.done)msg('أنهيتِ تجربة '+l.name+'. سجّلي <b>T₁</b> و<b>T₂</b> في الجدول أدناه'+(cur<2?'، ثم انتقلي إلى النوع التالي.':'.'),'ok');
+ unlockRows();
+}
+function setStage(n){ST[cur].stage=n;refresh()}
+$('b1').onclick=function(){setStage(1)};
+$('b2').onclick=function(){ST[cur].t=0;setStage(2)};
+$('b3').onclick=function(){ST[cur].t=1;setStage(3)};
+var playing=false,timer=null;
+function stopPlay(){playing=false;clearInterval(timer);$('play').textContent='▶ تشغيل'}
+$('play').onclick=function(){
+ if(playing){stopPlay();return}
+ var s=ST[cur];playing=true;$('play').textContent='⏸ إيقاف';
+ timer=setInterval(function(){
+  var mx=s.stage===3?5:1;s.t=Math.min(mx,Math.round((s.t+0.05)*100)/100);
+  if(s.t>=mx)stopPlay();
+  if(s.stage===3&&s.t>=5)s.done=true;
+  refresh()},60);
+};
+tsl.oninput=function(){var s=ST[cur];s.t=+tsl.value;if(s.stage===3&&s.t>=5)s.done=true;refresh()};
+function unlockRows(){
+ LIQ.forEach(function(l,i){var on=ST[i].done;['t1_','t2_','dt_'].forEach(function(p){var e=$(p+i);if(!rowLocked[i])e.disabled=!on})})
+}
+var rowLocked=[false,false,false];
+/* data table */
+$('tabBtn').onclick=function(){
+ var fb='',allOk=true,any=false;
+ LIQ.forEach(function(l,i){
+  if(!ST[i].done){return}
+  any=true;
+  var a=$('t1_'+i),b=$('t2_'+i),c=$('dt_'+i);
+  var v1=num(a.value),v2=num(b.value),v3=num(c.value);
+  var o1=Math.abs(v1-l.T1)<0.051,o2=Math.abs(v2-l.T2)<0.051,dtc=Math.round((l.T2-l.T1)*10)/10,o3=Math.abs(v3-dtc)<0.051;
+  [[a,o1],[b,o2],[c,o3]].forEach(function(p){p[0].classList.remove('ok','bad');p[0].classList.add(p[1]?'ok':'bad')});
+  if(!(o1&&o2&&o3)){allOk=false;fb+='<div class="fb no"><b>'+l.name+':</b> '+(o1?'':'قراءة T₁ الصحيحة '+bd(f1(l.T1)+' °C')+' (عند دقيقة واحدة). ')+(o2?'':'قراءة T₂ الصحيحة '+bd(f1(l.T2)+' °C')+' (عند 5 دقائق). ')+(o3?'':'ΔT = T₂ − T₁ = '+bd(f1(l.T2)+' − '+f1(l.T1)+' = '+f1(dtc))+'، وتكون سالبة لأن درجة الحرارة انخفضت.')+'</div>'}
+ });
+ if(!any){fb='<div class="fb info">أنهي التجربة أولًا، فتُفتح الخانات.</div>'}
+ else if(allOk){fb+='<div class="fb ok">بيانات صحيحة'+(ST[2].done?'':' للأنواع التي أنهيتِها')+'.</div>';
+  if(ST[2].done&&predPick){var big=LIQ[0].id;fb+='<div class="fb info">توقعكِ كان: '+LIQ.filter(function(l){return l.id===predPick})[0].name+'. والنوع الأكبر انخفاضًا في درجة الحرارة هو '+LIQ[0].name+' ('+bd('ΔT = '+f1(LIQ[0].T2-LIQ[0].T1)+' °C')+').</div>'}}
+ $('tabFb').innerHTML=fb;
+};
+$('mBtn').onclick=function(){
+ var fb='',ok=true;
+ LIQ.forEach(function(l,i){var e=$('m_'+i),v=num(e.value);e.classList.remove('ok','bad');var good=Math.abs(v-l.M)<0.05;e.classList.add(good?'ok':'bad');if(!good){ok=false;
+  var calc=[['CH₃OH','12 + 3×1 + 16 + 1 = 32'],['C₂H₅OH','2×12 + 5×1 + 16 + 1 = 46'],['C₃H₇OH','3×12 + 7×1 + 16 + 1 = 60']][i];
+  fb+='<div class="fb no"><b>'+l.name+':</b> '+bd(calc[0]+' : '+calc[1]+' g/mol')+'</div>'}});
+ if(ok)fb='<div class="fb ok">صحيح: الكتلة المولية تزداد بزيادة عدد ذرات الكربون في السلسلة.</div>';
+ $('mFb').innerHTML=fb;
+};
+/* big graph */
+var TAGS=shuf(['أ','ب','ج']);
+var GC=LIQ.map(function(l,i){return {l:l,tag:TAGS[i]}});
+var gt=5,gplaying=false,gtimer=null,gpick=null,gmap={};
+function drawBig(){plot($('big'),640,330,GC,gt,gt<5?gt:undefined,true);$('glab').textContent=f1(gt)+' min';$('gsl').value=gt;
+ if(gt<5){var s=$('big');var n=document.createElementNS('http://www.w3.org/2000/svg','g');}}
+$('gsl').oninput=function(){gt=+$('gsl').value;drawBig()};
+$('gplay').onclick=function(){
+ if(gplaying){gplaying=false;clearInterval(gtimer);$('gplay').textContent='▶ تشغيل';return}
+ if(gt>=5)gt=0;gplaying=true;$('gplay').textContent='⏸ إيقاف';
+ gtimer=setInterval(function(){gt=Math.min(5,Math.round((gt+0.05)*100)/100);if(gt>=5){gplaying=false;clearInterval(gtimer);$('gplay').textContent='▶ تشغيل'}drawBig()},60)};
+function drawAssign(){
+ var N=$('gnames'),S=$('gslots');N.innerHTML='';S.innerHTML='';
+ LIQ.forEach(function(l){var b=document.createElement('button');b.className='chip'+(gpick===l.id?' sel':'');
+  var used=Object.keys(gmap).filter(function(k){return gmap[k]===l.id});
+  b.textContent=l.full+(used.length?'  ←  '+used[0]:'');b.onclick=function(){if(gDone)return;gpick=l.id;Object.keys(gmap).forEach(function(k){if(gmap[k]===l.id)delete gmap[k]});drawAssign()};N.appendChild(b)});
+ ['أ','ب','ج'].forEach(function(t){var b=document.createElement('button');b.className='chip';b.textContent='المنحنى '+t+(gmap[t]?': '+LIQ.filter(function(l){return l.id===gmap[t]})[0].name:'');b.onclick=function(){if(gDone||!gpick)return;gmap[t]=gpick;gpick=null;drawAssign()};S.appendChild(b)});
+}
+var gDone=false;
+$('gBtn').onclick=function(){
+ if(Object.keys(gmap).length<3){$('gFb').innerHTML='<div class="fb info">اربطي الأسماء الثلاثة بالمنحنيات أولًا.</div>';return}
+ var ok=true,h='';
+ GC.forEach(function(c){if(gmap[c.tag]!==c.l.id){ok=false}});
+ gDone=true;
+ if(ok)$('gFb').innerHTML='<div class="fb ok">أحسنتِ! المنحنى الأكثر انحدارًا هو الميثانول لأنه يتبخر أسرع، ويليه الإيثانول ثم الإيزوبروبانول.</div>';
+ else{
+  h='<div class="fb no"><b>الترتيب الصحيح:</b><ul>';
+  GC.forEach(function(c){h+='<li>المنحنى '+c.tag+': '+c.l.full+' (الانخفاض '+bd(f1(c.l.T2-c.l.T1)+' °C')+')</li>'});
+  h+='</ul>الأكثر انحدارًا ينخفض أكثر لأن سائله يتبخر أسرع، أي أن قوى التماسك بين جزيئاته أضعف.</div>';
+  $('gFb').innerHTML=h}
+};
+$('gReset').onclick=function(){gDone=false;gmap={};gpick=null;$('gFb').innerHTML='';drawAssign()};
+/* questions */
+var QS=[
+ {s:'هل أظهر مقياس الحرارة في أثناء محاولاتك ارتفاعًا أم انخفاضًا في درجة الحرارة؟ ولماذا؟',o:['انخفاضًا، لأن التبخر عملية يفقد بها السائل طاقة فيبرد المقياس','ارتفاعًا، لأن الكحول يسخّن الورقة عند ملامستها','لم تتغير القراءة، لأن الكحول بدرجة حرارة الغرفة نفسها','ارتفاعًا، لأن الكحول يكتسب حرارة من الهواء'],why:'الجزيئات الأعلى طاقة هي التي تغادر السائل بالتبخر، فتنخفض متوسط طاقة الجزيئات الباقية وتنخفض درجة الحرارة. لذلك ΔT سالبة.'},
+ {s:'أي أنواع الكحول كان معدل تبخره أكبر؟',o:['الميثانول','الإيثانول','الإيزوبروبانول','تساوت المعدلات'],why:'الميثانول سجّل أكبر انخفاض في درجة الحرارة (|ΔT| الأكبر)، فمعدل تبخره الأكبر.'},
+ {s:'استخدمي معدلات التبخر للكحول التي درستها: كيف تحددين أي الأنواع قوة تماسكه أكبر؟',o:['النوع الذي يتبخر بمعدل أقل، أي الأقل انخفاضًا في درجة الحرارة','النوع الذي يتبخر بمعدل أكبر، أي الأكبر انخفاضًا في درجة الحرارة','النوع الأعلى درجة حرارة ابتدائية','النوع الذي له أكبر حجم في الإناء'],why:'كلما كانت قوى التماسك أكبر صعُب على الجزيئات مغادرة السائل، فيتبخر ببطء ويكون الانخفاض في درجة الحرارة أقل.'},
+ {s:'أي أنواع الكحول قوة تماسكه أقل؟',o:['الميثانول','الإيثانول','الإيزوبروبانول','لا يمكن تحديده'],why:'الميثانول يتبخر أسرع، لذلك قوى التماسك بين جزيئاته أضعف.'},
+ {s:'ما العلاقة بين التغير في درجة الحرارة ΔT والكتلة المولية للكحول؟',o:['كلما زادت الكتلة المولية قل مقدار الانخفاض في درجة الحرارة','كلما زادت الكتلة المولية زاد مقدار الانخفاض في درجة الحرارة','لا توجد علاقة بين ΔT والكتلة المولية','تزداد الكتلة المولية فتصبح ΔT موجبة'],why:'الكتلة المولية 32 و46 و60 للميثانول ثم الإيثانول ثم الإيزوبروبانول، وانخفاض الحرارة 11 ثم 8 ثم 5 تقريبًا. فكلما زادت الكتلة المولية زادت قوى التماسك وقل التبخر.'},
+ {s:'توقعي مقدار ΔT لكحول 1-بيوتانول (C₄H₉OH) بالنسبة إلى قيم ΔT للأنواع التي اختبرتها.',o:['انخفاض أقل في درجة الحرارة من الأنواع الثلاثة','انخفاض أكبر في درجة الحرارة من الأنواع الثلاثة','انخفاض بين الإيثانول والميثانول','ارتفاع في درجة الحرارة'],why:'كتلته المولية 74 g/mol وهي أكبر من الأنواع الثلاثة، فقوى التماسك أكبر وتبخره أبطأ، لذلك ينخفض مقياس الحرارة انخفاضًا أقل.'},
+ {s:'كوّني فرضية: هل يؤدي تشغيل مروحة في المختبر إلى تغيير درجة حرارة الغرفة؟ وهل يغيّر قيمة ΔT التي راقبتها؟',o:['لا تغيّر درجة حرارة الغرفة، لكنها تزيد معدل التبخر فيزداد انخفاض الحرارة','تخفض درجة حرارة الغرفة وتقلل معدل التبخر','لا تغيّر درجة حرارة الغرفة ولا ΔT','ترفع درجة حرارة الغرفة فتصبح ΔT موجبة'],why:'المروحة تحرّك الهواء وتبعد أبخرة الكحول فيزداد التبخر، فيزداد الانخفاض في الحرارة، لكنها لا تبرّد الغرفة نفسها.'},
+ {s:'لماذا وُضع ورق الترشيح على مقياس الحرارة بدلًا من استخدام مقياس الحرارة وحده؟',o:['ليحمل الورق كمية قليلة من الكحول تتبخر عن المقياس فيبرد المقياس','ليحمي المقياس من الانكسار فقط','ليمنع الكحول من التبخر','ليرفع درجة حرارة المقياس'],why:'المقياس وحده لا يحتفظ بسائل على سطحه ليتبخر. أما الورقة المبللة فتتبخر منها الكحول فيبرد المقياس، وبذلك نقيس أثر التبريد بالتبخر.'},
+ {s:'تشعرين بالبرودة عند سكب كمية صغيرة من الكحول على جلدكِ لأن الكحول ...',o:['يتبخر ويمتص طاقة حرارية من الجلد','يتجمد على الجلد','يُنتج طاقة حرارية على الجلد','يزيد كتلة الجلد'],why:'التبخر عملية ماصة للحرارة، فتنتقل الطاقة من الجلد إلى الكحول المتبخر فنشعر بالبرودة.'}
+];
+function cheer(p){return p>=100?'ما شاء الله! درجة كاملة، أنتِ متميزة 🌟':p>=90?'ممتاز! أنتِ قريبة جدًا من الدرجة الكاملة، واصلي 👏':p>=75?'جيد جدًا! بقي القليل، راجعي الأخطاء وستصلين 💪':p>=50?'أحسنتِ المحاولة! راجعي الأخطاء وأعيدي القسم وستتحسن نتيجتكِ 🌱':'لا تيأسي! كل محاولة تقرّبكِ من التميز، ابدئي بمراجعة الأخطاء ثم أعيدي المحاولة ✨'}
+var qi=0,score=0;
+function renderQ(){
+ var box=$('qs');
+ if(qi>=QS.length){box.innerHTML='';var p=Math.round(100*score/QS.length);$('qres').innerHTML='<div class="fb ok"><div class="big">نتيجتكِ: <bdi dir="ltr">'+score+' / '+QS.length+'</bdi></div><div class="cheer">'+cheer(p)+'</div><button class="btn" id="qre" style="margin-top:8px">إعادة الأسئلة</button></div>';
+  $('qre').onclick=function(){qi=0;score=0;$('qres').innerHTML='';renderQ()};return}
+ var q=QS[qi],opts=shuf(q.o.map(function(t,i){return {t:t,c:i===0}}));
+ var h='<div class="card" style="margin:0"><h3>'+L(q.s)+'</h3>';
+ opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+L(o.t)+'</button>'});
+ h+='<div id="qfb"></div></div>';box.innerHTML=h;
+ var btns=box.querySelectorAll('.opt'),locked=false;
+ btns.forEach(function(b,i){b.onclick=function(){if(locked)return;locked=true;var o=opts[i];
+  btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add('ok')});
+  if(o.c){score++;b.classList.add('ok')}else b.classList.add('bad');
+  $('qfb').innerHTML='<div class="fb '+(o.c?'ok':'no')+'"><b>'+(o.c?'إجابة صحيحة. ':'الإجابة الصحيحة هي المظللة بالأخضر. ')+'</b>'+L(q.why)+'</div><button class="btn" id="nx">'+(qi<QS.length-1?'السؤال التالي':'عرض النتيجة')+'</button>';
+  $('nx').onclick=function(){qi++;renderQ()}}});
+}
+renderQ();drawAssign();refresh();go(0);
+</script>
+</body>
+</html>
