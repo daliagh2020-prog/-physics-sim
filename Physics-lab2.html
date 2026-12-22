@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الفيزياء — تذبذب البندول</title>
+<meta name="claude:search" content="مختبر فيزياء افتراضي تفاعلي بالعربية لتجربة تذبذب البندول في الفصل الثاني (الاهتزاز والموجات) للصف الثالث الثانوي: قياس الزمن الدوري والتردد، وتأثير الطول والكتلة والسعة، وحساب تسارع الجاذبية g.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1a1a1a;--mut:#5b6478;--bg:#f6f8fc;--line:#d5dcea;--ok:#e3f6e8;--okb:#7cc293;--no:#fff0dc;--nob:#e8b36b;--acc:#e6efff;--accb:#9db8e8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 60px}
+header{text-align:center;margin:4px 0 8px}
+h1{font-size:22px;margin:2px 0}
+.sub{color:var(--mut);font-size:14px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin:6px 0 10px}
+#tabs button{flex:none;font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+#tabs button.on{background:var(--acc);border-color:var(--accb);font-weight:700}
+.sec{display:none}
+.sec.show{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h2{font-size:18px;margin:0 0 6px}
+.card h3{font-size:16px;margin:10px 0 4px}
+ul{margin:4px 0;padding-inline-start:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:right}
+.chip.sel{background:var(--acc);border-color:var(--accb)}
+.chip.ok{background:var(--ok);border-color:var(--okb)}
+.chip.bad{background:var(--no);border-color:var(--nob)}
+.btn{font:inherit;font-size:15px;border:1.5px solid var(--accb);background:var(--acc);border-radius:99px;padding:6px 18px;cursor:pointer;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec2{background:#fff;border-color:var(--line)}
+.fb{margin:8px 0;padding:8px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok);border:1px solid var(--okb)}
+.fb.no{background:var(--no);border:1px solid var(--nob)}
+.fb.info{background:#fffbe6;border:1px solid #e9d98b}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}
+.opt.bad{background:var(--no);border-color:var(--nob)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+#live,#big{direction:ltr}
+svg text{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;fill:#1a1a1a}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 6px;text-align:center}
+th{background:#eef3fb}
+td input{width:84px;font:inherit;font-size:16px;text-align:center;direction:ltr;border:1.5px solid var(--line);border-radius:8px;padding:4px}
+td input.ok{background:var(--ok);border-color:var(--okb)}
+td input.bad{background:var(--no);border-color:var(--nob)}
+td input:disabled{background:#f1f1f1}
+.ord{display:flex;gap:6px;flex-wrap:wrap}
+.step{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;margin:5px 0;cursor:pointer;font-size:15px;text-align:right;font-family:inherit;color:var(--ink);width:100%}
+.step .n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--acc);border:1.5px solid var(--accb);text-align:center;line-height:23px;font-weight:700;font-size:14px}
+.step.ok{background:var(--ok);border-color:var(--okb)}
+.step.bad{background:var(--no);border-color:var(--nob)}
+.slider{width:100%}
+.big{font-size:20px;font-weight:700}
+.cheer{font-size:18px;margin-top:6px}
+.legend{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:0 12px;margin:2px;font-size:14px;background:#fff}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.vap{animation:rise 1.8s infinite;opacity:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mt{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;gap:2px}
+.mt svg{width:100%;height:100px}.mt span{font-size:13px;color:var(--mut)}
+.stl{margin-top:14px!important;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.stl li{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;font-size:17px}
+.stl .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-weight:700}
+#cover{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#eef4ff,#fbf6ec);display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px}
+#cover .cv{text-align:center;max-width:760px;width:100%}
+.cvk{font-size:20px;color:var(--mut);margin-top:6px;letter-spacing:1px}
+.cvt{font-size:44px;margin:4px 0 6px;color:#1a1a1a}
+.cvs{font-size:18px;color:var(--mut)}
+.cvn{font-size:19px;margin:14px 0 20px;font-weight:700}
+.cvb{font-size:22px;padding:12px 38px;border-radius:99px}
+#cover svg{background:none!important;border:0!important;border-radius:0!important}
+#cover.hide{display:none}
+.in{width:90px;font:inherit;font-size:16px;text-align:center;direction:ltr;border:1.5px solid var(--line);border-radius:8px;padding:4px}.in.ok{background:var(--ok);border-color:var(--okb)}.in.bad{background:var(--no);border-color:var(--nob)}
+#scene,#wav{direction:ltr}
+td input{width:66px}
+</style>
+</head>
+<body>
+<div id="cover"><div class="cv">
+<svg viewBox="0 -20 760 320" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:100%;max-width:700px;direction:ltr" aria-hidden="true">
+<path d="M20 270 H740" stroke-width="3.5"/>
+<g transform="translate(70,0)"><rect x="0" y="252" width="150" height="18" rx="3"/><path d="M60 252 V20"/><path d="M60 30 H230"/><path d="M230 30 v-8 h-12 M230 30 v-8 h12" stroke-width="2"/>
+<path d="M230 30 L190 200" stroke-dasharray="2 0"/><circle cx="188" cy="214" r="16" fill="#e8e8e8"/><path d="M230 30 V210" stroke-dasharray="6 6" stroke-width="1.8"/>
+<path d="M230 30 L270 200"/><circle cx="272" cy="214" r="16" fill="#fff" stroke-dasharray="4 4"/><path d="M168 150 Q140 190 168 230" stroke-width="2" stroke-dasharray="3 5"/></g>
+<g transform="translate(420,20)"><path d="M0 120 Q40 20 80 120 T160 120 T240 120 T320 120" stroke-width="3.5"/><path d="M0 120 H330" stroke-width="1.8" stroke-dasharray="6 6"/><path d="M40 40 V120" stroke-width="2"/><path d="M40 8 L40 28" stroke="none"/></g>
+<g transform="translate(470,190)"><circle cx="40" cy="48" r="34"/><path d="M40 48 V26 M40 48 L58 58" /><rect x="32" y="2" width="16" height="10" rx="2"/><path d="M40 12 V16"/></g>
+<g transform="translate(600,200)"><rect x="0" y="40" width="26" height="30" rx="4" fill="#fff"/><rect x="40" y="28" width="26" height="42" rx="4" fill="#fff"/><path d="M13 40 v-8 M53 28 v-8"/></g>
+<g transform="translate(700,20)"><path d="M0 0 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5Z" stroke-width="2.5"/></g>
+<g transform="translate(40,20)"><path d="M0 0 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4Z" stroke-width="2.5"/></g>
+</svg>
+<div class="cvk">مختبر الفيزياء</div>
+<h1 class="cvt">تذبذب البندول</h1>
+<div class="cvs">الفصل الثاني · الاهتزاز والموجات</div>
+<div class="cvn">إعداد المعلمة: أ/ داليه الغامدي</div>
+<button class="btn cvb" id="startBtn">ابدئي التجربة ←</button>
+</div></div>
+<div class="wrap">
+<header>
+<h1>مختبر الفيزياء: تذبذب البندول</h1>
+<div class="sub">الفصل الثاني · الاهتزاز والموجات · إعداد المعلمة: أ/ داليه الغامدي</div>
+</header>
+<div id="tabs"></div>
+
+<section class="sec" id="s0">
+<div class="card">
+<h2>مقدمة التجربة</h2>
+<p>يمكن أن يوفر البندول البسيط نموذجًا لاستقصاء خصائص الموجات. ستصمّمين في هذه التجربة طريقة لاستعمال البندول لإيجاد سعة موجة، وزمنها الدوري، وترددها. وستحددين أيضًا تسارع الجاذبية الأرضية باستعمال البندول البسيط.</p>
+<h3>سؤال التجربة</h3>
+<p>كيف يوضح البندول البسيط خصائص الموجات؟</p>
+<h3>الأهداف</h3>
+<ul>
+<li>تحددين المتغيرات التي تؤثر في الزمن الدوري للبندول.</li>
+<li>تستقصين تردد البندول وزمنه الدوري وسعة اهتزازه.</li>
+<li>تقيسين قيمة تسارع الجاذبية الأرضية <bdi dir="ltr">g</bdi>.</li>
+</ul>
+</div>
+<div class="card">
+<h2>توقعكِ قبل التجربة</h2>
+<p>اختاري المتغيرات التي تتوقعين أن تغيّر الزمن الدوري للبندول. سنقارن توقعكِ بنتيجتكِ.</p>
+<div class="chips" id="pred"></div>
+</div>
+<div class="row"><button class="btn" data-go="1">التالي: المواد والأدوات ←</button></div>
+</section>
+
+<section class="sec" id="s1">
+<div class="card">
+<h2>المواد والأدوات</h2>
+<div class="mgrid" style="grid-template-columns:repeat(3,1fr)"><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 90 C30 30 50 110 62 60 S90 20 100 70"/><path d="M20 90 C14 100 26 106 30 96" /></svg><b>خيط</b><span>طوله 1.5 m</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="66" width="26" height="30" rx="4"/><rect x="48" y="56" width="26" height="40" rx="4"/><rect x="82" y="44" width="26" height="52" rx="4"/><path d="M27 66 v-8 M61 56 v-8 M95 44 v-8" /></svg><b>ثلاثة أثقال رصاصية</b><span>صغيرة</span></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 96 V36 a14 14 0 0 1 28 0 V84 a8 8 0 0 1 -16 0 V44"/><path d="M44 96 a8 8 0 0 0 16 0"/></svg><b>مشبك ورق</b></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="100" width="60" height="8" rx="2"/><path d="M40 100 V14"/><path d="M40 28 H92"/><ellipse cx="96" cy="28" rx="14" ry="6"/></svg><b>حامل حلقي</b></div><div class="mt"><svg viewBox="0 0 120 120" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="68" r="34"/><path d="M60 68 V46 M60 68 L76 76" /><rect x="52" y="14" width="16" height="10" rx="2"/><path d="M60 24 V34 M92 40 l8 -8"/></svg><b>ساعة إيقاف</b></div></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="0">→ السابق</button><button class="btn" data-go="2">التالي: الخطوات ←</button></div>
+</section>
+
+<section class="sec" id="s2">
+<div class="card">
+<h2>خطوات التجربة</h2>
+<ol class="stl"><li><span class="n">1</span><span>علّقي ثقلًا بخيط في الحامل الحلقي لتصنعي بندولًا.</span></li><li><span class="n">2</span><span>طول البندول <bdi dir="ltr">l</bdi> = طول الخيط + نصف طول الثقل. والسعة <bdi dir="ltr">x</bdi> بُعد الثقل عن نقطة الاتزان.</span></li><li><span class="n">3</span><span>اسحبي الثقل بمقدار السعة وأفلتيه، واقيسي بساعة الإيقاف زمن <bdi dir="ltr">10</bdi> دورات.</span></li><li><span class="n">4</span><span>الزمن الدوري <bdi dir="ltr">T</bdi> = (زمن 10 دورات) ÷ 10، والتردد <bdi dir="ltr">f = 1 / T</bdi>.</span></li><li><span class="n">5</span><span>غيّري متغيرًا واحدًا فقط في كل مرة (الطول، ثم الكتلة، ثم السعة) وثبّتي الباقي، وكرّري كل قياس ثلاث مرات.</span></li><li><span class="n">6</span><span>احسبي <bdi dir="ltr">g</bdi> من العلاقة <bdi dir="ltr">T = 2π√(l/g)</bdi>.</span></li></ol>
+</div>
+<div class="row"><button class="btn sec2" data-go="1">→ السابق</button><button class="btn" data-go="3">التالي: ابدئي التجربة ←</button></div>
+</section>
+
+<section class="sec" id="s3">
+<div class="card">
+<h2>أجري التجربة وسجّلي بياناتكِ</h2>
+<p>اختاري الإعداد الذي تريدين قياسه (يتغير متغير واحد فقط والباقي ثابت)، ثم اضغطي «ابدئي القياس». تقيس ساعة الإيقاف زمن 10 دورات. كرّري القياس 3 مرات لكل إعداد.</p>
+<div id="grp"></div>
+<svg id="scene" viewBox="0 0 640 430" role="img" aria-label="طاولة التجربة"></svg>
+<div class="row"><button class="btn" id="go">▶ ابدئي القياس</button><span id="cfg" class="legend"></span></div>
+<div id="log" class="fb info"></div>
+</div>
+<div class="card">
+<h2>جدول البيانات 1</h2>
+<p>اكتبي زمن 10 دورات في كل محاولة (<bdi dir="ltr">s</bdi>)، ثم المتوسط، ثم الزمن الدوري <bdi dir="ltr">T</bdi> والتردد <bdi dir="ltr">f</bdi>.</p>
+<div style="overflow-x:auto"><table id="t1"></table></div>
+<button class="btn" id="t1Btn">تحقق من الجدول</button>
+<div id="t1Fb"></div>
+</div>
+<div class="card">
+<h2>جدول البيانات 2: حساب g</h2>
+<p>استخدمي الزمن الدوري لكل طول من الجدول 1 مع العلاقة <bdi dir="ltr">T = 2π√(l/g)</bdi>، أي <bdi dir="ltr">g = 4π²l / T²</bdi>.</p>
+<div style="overflow-x:auto"><table id="t2"></table></div>
+<div class="row">متوسط <bdi dir="ltr">g</bdi>: <input id="gav" inputmode="decimal" class="in"> <bdi dir="ltr">m/s²</bdi> &nbsp; نسبة الخطأ: <input id="gerr" inputmode="decimal" class="in"> <bdi dir="ltr">%</bdi></div>
+<p class="legend">قيمة g المقبولة <bdi dir="ltr">9.8 m/s²</bdi>، ونسبة الخطأ = |g التجريبية − 9.8| ÷ 9.8 × 100.</p>
+<button class="btn" id="t2Btn">تحقق</button>
+<div id="t2Fb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="2">→ السابق</button><button class="btn" data-go="4">التالي: الرسم البياني ←</button></div>
+</section>
+
+<section class="sec" id="s4">
+<div class="card">
+<h2>الرسم البياني: حركة البندول موجة</h2>
+<p>يعرض الرسم إزاحة الثقل عن نقطة الاتزان مع الزمن. اضغطي «تشغيل» أو حرّكي الشريط بنفسكِ.</p>
+<svg id="wav" viewBox="0 0 640 366" role="img" aria-label="الإزاحة مع الزمن"></svg>
+<div class="row"><button class="btn sec2" id="wplay">▶ تشغيل</button><input type="range" id="wsl" min="0" max="6" step="0.02" value="6" style="flex:1"><span class="big" dir="ltr" id="wlab">6.0 s</span></div>
+<h3>ماذا يمثل كل رمز على المنحنى؟</h3>
+<p>اضغطي على اسم الكمية، ثم على الحرف الذي يدل عليها في الرسم (أ أو ب أو ج). ثم «تحقق».</p>
+<div class="chips" id="wnames"></div>
+<div class="chips" id="wslots"></div>
+<button class="btn" id="wBtn">تحقق</button> <button class="btn sec2" id="wReset">إعادة</button>
+<div id="wFb"></div>
+</div>
+<div class="row"><button class="btn sec2" data-go="3">→ السابق</button><button class="btn" data-go="5">التالي: الأسئلة ←</button></div>
+</section>
+
+<section class="sec" id="s5">
+<div class="card"><h2>التحليل والاستنتاج والتطبيق</h2><p>أجيبي عن الأسئلة بالترتيب. بعد كل إجابة يظهر لكِ التصحيح والشرح.</p><div id="qs"></div><div id="qres"></div></div>
+<div class="row"><button class="btn sec2" data-go="4">→ السابق</button></div>
+</section>
+</div>
+<script>
+var TABS=['المقدمة','المواد والأدوات','الخطوات','التجربة والبيانات','الرسم البياني','الأسئلة'];
+function $(i){return document.getElementById(i)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function num(s){s=String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[−–—]/g,'-').replace(/[٫,]/g,'.').replace(/\s/g,'');if(s===''||s==='-')return NaN;return Number(s)}
+function L(s){return s.replace(/([A-Za-zΔ|][A-Za-z0-9Δ₀-₉|\-]*(?:[ ]?[=−+][ ]?[A-Za-z0-9Δ₀-₉.]+)*(?:\([A-Za-z0-9₀-₉]+\))?)/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>'})}
+function bd(s){return '<bdi dir="ltr">'+s+'</bdi>'}
+function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+/* nav */
+var secs=[];for(var i=0;i<6;i++)secs.push($('s'+i));
+var tb=$('tabs');
+TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){go(i)};tb.appendChild(b)});
+function go(i){secs.forEach(function(s,k){s.classList.toggle('show',k===i)});Array.prototype.forEach.call(tb.children,function(b,k){b.classList.toggle('on',k===i)});window.scrollTo(0,0);if(i===4)drawW()}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(+b.getAttribute('data-go'))}});
+
+var G=9.8,PI2=4*Math.PI*Math.PI;
+/* prediction */
+var pred={};
+(function(){var box=$('pred');[['l','طول البندول'],['m','كتلة الثقل'],['x','السعة (بُعد الثقل عن نقطة الاتزان)']].forEach(function(o){
+ var b=document.createElement('button');b.className='chip';b.textContent=o[1];b.onclick=function(){pred[o[0]]=!pred[o[0]];b.classList.toggle('sel',!!pred[o[0]])};box.appendChild(b)})})();
+/* settings */
+var ROWS=[
+ {g:0,n:'الطول 1',l:0.5,m:100,x:10},{g:0,n:'الطول 2',l:1.0,m:100,x:10},{g:0,n:'الطول 3',l:1.5,m:100,x:10},
+ {g:1,n:'الكتلة 1',l:1.0,m:50,x:10},{g:1,n:'الكتلة 2',l:1.0,m:100,x:10},{g:1,n:'الكتلة 3',l:1.0,m:200,x:10},
+ {g:2,n:'السعة 1',l:1.0,m:100,x:5},{g:2,n:'السعة 2',l:1.0,m:100,x:10},{g:2,n:'السعة 3',l:1.0,m:100,x:15}];
+var GT=['تغيير الطول فقط (الكتلة 100 g ، السعة 10 cm)','تغيير الكتلة فقط (الطول 1.00 m ، السعة 10 cm)','تغيير السعة فقط (الطول 1.00 m ، الكتلة 100 g)'];
+var GL=function(r){return r.g===0?r.l.toFixed(2)+' m':r.g===1?r.m+' g':r.x+' cm'};
+ROWS.forEach(function(r,i){r.id=i;r.T=2*Math.PI*Math.sqrt(r.l/G);r.rec=[]});
+var cur=1,running=false;
+(function(){var box=$('grp');
+ [0,1,2].forEach(function(g){var h=document.createElement('div');h.innerHTML='<b>'+L(GT[g])+'</b>';box.appendChild(h);
+  var c=document.createElement('div');c.className='chips';
+  ROWS.forEach(function(r){if(r.g!==g)return;var b=document.createElement('button');b.className='chip';b.id='pill'+r.id;b.innerHTML=r.n+' = '+bd(GL(r));b.onclick=function(){if(running)return;cur=r.id;sel();draw(0,0)};c.appendChild(b)});
+  box.appendChild(c)})})();
+function sel(){ROWS.forEach(function(r){$('pill'+r.id).classList.toggle('sel',r.id===cur)});var r=ROWS[cur];
+ $('cfg').innerHTML=bd('l = '+r.l.toFixed(2)+' m')+' &nbsp;|&nbsp; '+bd('m = '+r.m+' g')+' &nbsp;|&nbsp; '+bd('x = '+r.x+' cm');
+ log();$('go').disabled=r.rec.length>=3}
+function log(){var r=ROWS[cur];$('log').innerHTML=r.rec.length?'محاولات '+r.n+': '+r.rec.map(function(v,i){return '('+(i+1)+') '+bd(v.toFixed(2)+' s')}).join(' ، ')+(r.rec.length>=3?'<br>اكتملت المحاولات الثلاث. انتقلي إلى إعداد آخر.':'<br>سجّلي القراءة في الجدول أدناه.'):'لم تقيسي هذا الإعداد بعد.'}
+/* scene */
+var PX=210,PIV={x:330,y:46},DX=5;
+function draw(tau,nosc,Teff,tot){
+ var r=ROWS[cur],Lp=r.l*PX,A=r.x*DX,T=Teff||r.T;
+ var ph=Math.cos(2*Math.PI*tau/T),dx=A*(Teff?ph:1);
+ var bx=PIV.x+dx,by=PIV.y+Math.sqrt(Lp*Lp-dx*dx),rad=r.m===50?9:r.m===100?13:18;
+ var s='<line x1="30" x2="610" y1="398" y2="398" stroke="#1a1a1a" stroke-width="3"/>'
+ +'<rect x="40" y="384" width="150" height="14" rx="3" fill="#f3efe6" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<line x1="115" x2="115" y1="384" y2="30" stroke="#1a1a1a" stroke-width="4"/>'
+ +'<line x1="115" x2="'+(PIV.x+10)+'" y1="34" y2="34" stroke="#1a1a1a" stroke-width="4"/>'
+ +'<circle cx="'+PIV.x+'" cy="34" r="4" fill="#1a1a1a"/>'
+ +'<line x1="'+PIV.x+'" x2="'+PIV.x+'" y1="'+PIV.y+'" y2="'+(PIV.y+Lp+rad+10)+'" stroke="#1a1a1a" stroke-dasharray="6 6"/>'
+ +'<circle cx="'+(PIV.x+A)+'" cy="'+(PIV.y+Math.sqrt(Lp*Lp-A*A))+'" r="'+rad+'" fill="none" stroke="#1a1a1a" stroke-dasharray="3 4"/>'
+ +'<line x1="'+PIV.x+'" x2="'+(PIV.x+A)+'" y1="'+(PIV.y+Lp+rad+22)+'" y2="'+(PIV.y+Lp+rad+22)+'" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<text x="'+(PIV.x+A/2)+'" y="'+(PIV.y+Lp+rad+40)+'" text-anchor="middle" font-size="14" direction="ltr">x = '+r.x+' cm</text>'
+ +'<text x="'+(PIV.x-16)+'" y="'+(PIV.y+Lp/2)+'" text-anchor="end" font-size="14" direction="ltr">l = '+r.l.toFixed(2)+' m</text>'
+ +'<line x1="'+PIV.x+'" x2="'+bx+'" y1="'+PIV.y+'" y2="'+by+'" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<circle cx="'+bx+'" cy="'+by+'" r="'+rad+'" fill="#d9d9d9" stroke="#1a1a1a" stroke-width="2.4"/>'
+ +'<text x="'+(bx+rad+8)+'" y="'+(by+5)+'" text-anchor="start" font-size="14" direction="ltr">'+r.m+' g</text>'
+ +'<g><rect x="440" y="24" width="180" height="84" rx="14" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><rect x="520" y="14" width="20" height="10" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>'
+ +'<text x="530" y="66" text-anchor="middle" font-size="30" font-weight="700" direction="ltr">'+(tau||0).toFixed(2)+' s</text>'
+ +'<text x="530" y="96" text-anchor="middle" font-size="14" direction="ltr">'+(nosc||0)+' / 10</text></g>';
+ $('scene').innerHTML=s}
+var raf=null;
+$('go').onclick=function(){
+ var r=ROWS[cur];if(running||r.rec.length>=3)return;
+ running=true;$('go').disabled=true;
+ var eps=(Math.random()-0.5)*0.016,Teff=r.T*(1+eps),tot=Math.round(10*Teff*100)/100,Te=tot/10;
+ var t0=null,dur=5200;
+ function step(ts){if(t0===null)t0=ts;var f=Math.min(1,(ts-t0)/dur),tau=tot*f;
+  draw(tau,Math.min(10,Math.floor(tau/Te)),Te,tot);
+  if(f<1)raf=requestAnimationFrame(step);else{running=false;r.rec.push(tot);draw(tot,10,Te,tot);log();$('go').disabled=r.rec.length>=3;
+   $('log').innerHTML+=' <b>(الزمن: '+bd(tot.toFixed(2)+' s')+')</b>'}}
+ raf=requestAnimationFrame(step)};
+/* table 1 */
+(function(){var t=$('t1'),h='<tr><th>الإعداد</th><th>المحاولة 1<br><bdi dir="ltr">t₁₀ (s)</bdi></th><th>المحاولة 2<br><bdi dir="ltr">t₁₀ (s)</bdi></th><th>المحاولة 3<br><bdi dir="ltr">t₁₀ (s)</bdi></th><th>المتوسط<br><bdi dir="ltr">(s)</bdi></th><th>الزمن الدوري<br><bdi dir="ltr">T (s)</bdi></th><th>التردد<br><bdi dir="ltr">f (s⁻¹)</bdi></th></tr>';
+ ROWS.forEach(function(r,i){h+='<tr><td>'+r.n+'<br><span class="legend">'+bd(GL(r))+'</span></td>'+[0,1,2].map(function(k){return '<td><input id="a'+i+'_'+k+'" inputmode="decimal"></td>'}).join('')+'<td><input id="av'+i+'" inputmode="decimal"></td><td><input id="T'+i+'" inputmode="decimal"></td><td><input id="f'+i+'" inputmode="decimal"></td></tr>'});
+ t.innerHTML=h})();
+function mark(id,ok){var e=$(id);e.classList.remove('ok','bad');e.classList.add(ok?'ok':'bad')}
+function v(id){return num($(id).value)}
+$('t1Btn').onclick=function(){
+ var bad=[],miss=0,okAll=true,filled=0;
+ ROWS.forEach(function(r,i){
+  var tr=[];
+  for(var k=0;k<3;k++){var x=v('a'+i+'_'+k);if(isNaN(x)){miss++;okAll=false;continue}filled++;tr.push(x);
+   if(!r.rec.length){mark('a'+i+'_'+k,false);okAll=false;bad.push(r.n+': لم تقيسي هذا الإعداد بعد، قيسيه أولًا.');continue}
+   var hit=r.rec.some(function(q){return Math.abs(q-x)<=0.02});mark('a'+i+'_'+k,hit);
+   if(!hit){okAll=false;bad.push(r.n+' – المحاولة '+(k+1)+': القراءة التي ظهرت على ساعة الإيقاف هي '+bd(r.rec.join(' ، ')+' s')+'.')}}
+  var avt=v('av'+i);
+  if(tr.length===3){var m=(tr[0]+tr[1]+tr[2])/3;
+   if(!isNaN(avt)){var okA=Math.abs(avt-m)<=0.02;mark('av'+i,okA);if(!okA){okAll=false;bad.push(r.n+': المتوسط = (t₁ + t₂ + t₃) ÷ 3 = '+bd(m.toFixed(2)+' s')+'.')}}else{miss++;okAll=false}}
+  else if(!isNaN(avt)){}
+  var avu=!isNaN(avt)?avt:(tr.length===3?(tr[0]+tr[1]+tr[2])/3:NaN);
+  var Tt=v('T'+i);
+  if(!isNaN(Tt)&&!isNaN(avu)){var okT=Math.abs(Tt-avu/10)<=0.01;mark('T'+i,okT);if(!okT){okAll=false;bad.push(r.n+': الزمن الدوري T = زمن 10 دورات ÷ 10 = '+bd(avu.toFixed(2)+' ÷ 10 = '+(avu/10).toFixed(3)+' s')+'.')}}else if(isNaN(Tt)){miss++;okAll=false}
+  var ft=v('f'+i),Tu=!isNaN(Tt)?Tt:(!isNaN(avu)?avu/10:NaN);
+  if(!isNaN(ft)&&!isNaN(Tu)){var okF=Math.abs(ft-1/Tu)<=0.02;mark('f'+i,okF);if(!okF){okAll=false;bad.push(r.n+': التردد f = 1 ÷ T = '+bd('1 ÷ '+Tu.toFixed(3)+' = '+(1/Tu).toFixed(3)+' s⁻¹')+'.')}}else if(isNaN(ft)){miss++;okAll=false}
+ });
+ var h='';
+ if(bad.length)h+='<div class="fb no"><b>راجعي التالي:</b><ul>'+bad.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div>';
+ if(miss)h+='<div class="fb info">أكملي الخانات الفارغة ثم اضغطي «تحقق» من جديد.</div>';
+ if(okAll){var P=[];if(pred.l)P.push('الطول');if(pred.m)P.push('الكتلة');if(pred.x)P.push('السعة');
+  var right=pred.l&&!pred.m&&!pred.x;
+  h+='<div class="fb ok"><b>الجدول صحيح! أحسنتِ.</b><br>لاحظي: الصفوف الثلاثة للطول تغيّر فيها <bdi dir="ltr">T</bdi> (كلما زاد الطول زاد الزمن الدوري)، بينما بقي <bdi dir="ltr">T</bdi> تقريبًا ثابتًا في صفوف الكتلة وفي صفوف السعة.<br>'+(pred.l||pred.m||pred.x?(right?'توقعكِ كان صحيحًا: الطول وحده يؤثر.':'توقعكِ ('+P.join(' و')+') يختلف عن النتيجة: المؤثر الوحيد هو طول البندول.'):'')+'</div>'}
+ $('t1Fb').innerHTML=h};
+/* table 2 */
+(function(){var t=$('t2'),h='<tr><th>الإعداد</th><th>الطول <bdi dir="ltr">l (m)</bdi></th><th>الزمن الدوري <bdi dir="ltr">T (s)</bdi></th><th><bdi dir="ltr">g (m/s²)</bdi></th></tr>';
+ [0,1,2].forEach(function(i){h+='<tr><td>'+ROWS[i].n+'</td><td>'+bd(ROWS[i].l.toFixed(2))+'</td><td><input id="T2_'+i+'" inputmode="decimal"></td><td><input id="g'+i+'" inputmode="decimal"></td></tr>'});t.innerHTML=h})();
+$('t2Btn').onclick=function(){
+ var bad=[],miss=0,gs=[];
+ [0,1,2].forEach(function(i){var r=ROWS[i];
+  var Tt=v('T2_'+i),gt=v('g'+i);
+  var Tref=r.rec.length?r.rec.reduce(function(a,b){return a+b},0)/r.rec.length/10:r.T;
+  if(isNaN(Tt)){miss++}else{var okT=Math.abs(Tt-Tref)<=0.03;mark('T2_'+i,okT);if(!okT)bad.push(r.n+': الزمن الدوري من الجدول 1 هو '+bd(Tref.toFixed(2)+' s')+'.')}
+  if(isNaN(gt)){miss++}else{gs.push(gt);var Tu=!isNaN(Tt)?Tt:Tref,gr=PI2*r.l/(Tu*Tu);var okG=Math.abs(gt-gr)<=0.15;mark('g'+i,okG);if(!okG)bad.push(r.n+': g = 4π² l ÷ T² = '+bd('39.48 × '+r.l.toFixed(2)+' ÷ '+(Tu*Tu).toFixed(3)+' = '+gr.toFixed(2)+' m/s²')+'.')}});
+ var ga=v('gav'),er=v('gerr');
+ if(gs.length===3){var m=(gs[0]+gs[1]+gs[2])/3;
+  if(isNaN(ga))miss++;else{var okM=Math.abs(ga-m)<=0.1;mark('gav',okM);if(!okM)bad.push('متوسط g = مجموع القيم الثلاث ÷ 3 = '+bd(m.toFixed(2)+' m/s²')+'.')}
+  var gu=!isNaN(ga)?ga:m;
+  if(isNaN(er))miss++;else{var e=Math.abs(gu-G)/G*100,okE=Math.abs(er-e)<=0.4;mark('gerr',okE);if(!okE)bad.push('نسبة الخطأ = |'+bd(gu.toFixed(2)+' − 9.8')+'| ÷ 9.8 × 100 = '+bd(e.toFixed(1)+' %')+'.')}
+ }else miss++;
+ var h='';if(bad.length)h+='<div class="fb no"><b>راجعي التالي:</b><ul>'+bad.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div>';
+ if(miss)h+='<div class="fb info">أكملي الخانات الفارغة.</div>';
+ if(!bad.length&&!miss)h+='<div class="fb ok"><b>ممتاز!</b> قيمة g التي حصلتِ عليها قريبة من القيمة المقبولة، وقد تكون الفروق الصغيرة من خطأ قياس الزمن (رد فعل اليد) أو قياس الطول أو مقاومة الهواء.</div>';
+ $('t2Fb').innerHTML=h};
+/* wave graph */
+var WT=2,WA=10,wcur=6,wA='';
+var WNAMES=[['amp','السعة'],['per','الزمن الدوري'],['half','نصف الزمن الدوري']];
+var WTAG=shuf(['أ','ب','ج']);   /* tag for amp, per, half */
+function X(t){return 60+(600-60)*t/6}function Y(y){return 170-y*9.6}
+function drawW(){
+ var s='';
+ for(var y=-10;y<=10;y+=5)s+='<line x1="60" x2="600" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#e3e8f2"/><text x="52" y="'+(Y(y)+5)+'" text-anchor="end" font-size="13">'+y+'</text>';
+ for(var t=0;t<=6;t++)s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="20" y2="320" stroke="#eef1f7"/><text x="'+X(t)+'" y="338" text-anchor="middle" font-size="13">'+t+'</text>';
+ s+='<line x1="60" x2="600" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#1a1a1a" stroke-dasharray="6 5"/><path d="M60 14 V322" stroke="#1a1a1a" stroke-width="2" fill="none"/>';
+ s+='<text x="330" y="358" text-anchor="middle" font-size="14">الزمن (s)</text><text x="62" y="12" font-size="13">الإزاحة (cm)</text>';
+ var d='',n=Math.round(wcur*50);for(var i=0;i<=n;i++){var t=wcur*i/n;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(WA*Math.cos(2*Math.PI*t/WT)).toFixed(1)+' '}
+ s+='<path d="'+d+'" fill="none" stroke="#1a1a1a" stroke-width="3"/>';
+ s+='<circle cx="'+X(wcur)+'" cy="'+Y(WA*Math.cos(2*Math.PI*wcur/WT))+'" r="7" fill="#1a1a1a"/>';
+ function tag(x,y,k){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="16" font-weight="700">'+WTAG[k]+'</text>'}
+ /* amplitude at t=2 */
+ s+='<line x1="'+X(2)+'" x2="'+X(2)+'" y1="'+Y(0)+'" y2="'+Y(10)+'" stroke="#1a1a1a" stroke-width="2.5"/>'+tag(X(2)+22,Y(5),0);
+ /* period crest 2 -> 4 */
+ s+='<line x1="'+X(2)+'" x2="'+X(4)+'" y1="'+Y(12.5)+'" y2="'+Y(12.5)+'" stroke="#1a1a1a" stroke-width="2.5"/><line x1="'+X(2)+'" x2="'+X(2)+'" y1="'+Y(11.5)+'" y2="'+Y(13.5)+'" stroke="#1a1a1a" stroke-width="2.5"/><line x1="'+X(4)+'" x2="'+X(4)+'" y1="'+Y(11.5)+'" y2="'+Y(13.5)+'" stroke="#1a1a1a" stroke-width="2.5"/>'+tag((X(2)+X(4))/2,Y(12.5)-20,1);
+ /* half period crest 4 -> trough 5 */
+ s+='<line x1="'+X(4)+'" x2="'+X(5)+'" y1="'+Y(-12.5)+'" y2="'+Y(-12.5)+'" stroke="#1a1a1a" stroke-width="2.5"/><line x1="'+X(4)+'" x2="'+X(4)+'" y1="'+Y(-11.5)+'" y2="'+Y(-13.5)+'" stroke="#1a1a1a" stroke-width="2.5"/><line x1="'+X(5)+'" x2="'+X(5)+'" y1="'+Y(-11.5)+'" y2="'+Y(-13.5)+'" stroke="#1a1a1a" stroke-width="2.5"/>'+tag((X(4)+X(5))/2,Y(-12.5)+22,2);
+ $('wav').innerHTML=s}
+$('wsl').oninput=function(){wcur=+this.value;$('wlab').textContent=wcur.toFixed(1)+' s';drawW()};
+var wp=null;
+$('wplay').onclick=function(){if(wp){cancelAnimationFrame(wp);wp=null;$('wplay').textContent='▶ تشغيل';return}
+ if(wcur>=6)wcur=0;$('wplay').textContent='❚❚ إيقاف';var t0=null,s0=wcur;
+ function st(ts){if(t0===null)t0=ts;wcur=Math.min(6,s0+(ts-t0)/1000*1.2);$('wsl').value=wcur;$('wlab').textContent=wcur.toFixed(1)+' s';drawW();
+  if(wcur<6)wp=requestAnimationFrame(st);else{wp=null;$('wplay').textContent='▶ تشغيل'}}
+ wp=requestAnimationFrame(st)};
+var wPickName=null,wMap={};
+function drawWA(){var nb=$('wnames'),sb=$('wslots');nb.innerHTML='';sb.innerHTML='';
+ shuf(WNAMES).forEach(function(n){var b=document.createElement('button');b.className='chip'+(wPickName===n[0]?' sel':'');var used=Object.keys(wMap).some(function(k){return wMap[k]===n[0]});
+  b.textContent=n[1]+(used?' ✓':'');b.onclick=function(){if(wDone)return;wPickName=n[0];drawWA()};nb.appendChild(b)});
+ ['أ','ب','ج'].forEach(function(t){var b=document.createElement('button');b.className='chip';b.id='ws'+t;var nm=wMap[t];b.textContent=t+(nm?' = '+WNAMES.filter(function(x){return x[0]===nm})[0][1]:'');
+  b.onclick=function(){if(wDone||!wPickName)return;Object.keys(wMap).forEach(function(k){if(wMap[k]===wPickName)delete wMap[k]});wMap[t]=wPickName;wPickName=null;drawWA()};sb.appendChild(b)})}
+var wDone=false;
+$('wBtn').onclick=function(){
+ if(Object.keys(wMap).length<3){$('wFb').innerHTML='<div class="fb info">اربطي الأسماء الثلاثة بالحروف أولًا.</div>';return}
+ var right={};WNAMES.forEach(function(n,i){right[WTAG[i]]=n[0]});var ok=true,bad=[];
+ ['أ','ب','ج'].forEach(function(t){var o=wMap[t]===right[t];$('ws'+t).classList.add(o?'ok':'bad');if(!o)ok=false});
+ wDone=true;
+ var why={amp:'السعة: أكبر إزاحة للثقل عن نقطة الاتزان، وتُقاس من خط الاتزان إلى القمة.',per:'الزمن الدوري: الزمن اللازم لدورة كاملة، وتقيسينه بين قمتين متتاليتين.',half:'نصف الزمن الدوري: الزمن بين قمة وقاع متتاليين.'};
+ var key=['amp','per','half'];
+ $('wFb').innerHTML=ok?'<div class="fb ok"><b>صحيح!</b> '+key.map(function(k){return why[k]}).join('<br>')+'</div>':'<div class="fb no"><b>الصحيح:</b><br>'+WTAG.map(function(t,i){return t+' = '+why[key[i]]}).join('<br>')+'</div>'};
+$('wReset').onclick=function(){wDone=false;wMap={};wPickName=null;$('wFb').innerHTML='';drawWA()};
+/* questions */
+var QS=[
+ {s:'ما العلاقة بين سعة حركة البندول وزمنه الدوري (عند السعات الصغيرة)؟',o:['لا يتغير الزمن الدوري بتغير السعة','يزداد الزمن الدوري بزيادة السعة','يقل الزمن الدوري بزيادة السعة','يتضاعف الزمن الدوري عند مضاعفة السعة'],why:'في جدول السعات (5 و10 و15 cm) بقي الزمن الدوري تقريبًا ثابتًا، فالسعة لا تؤثر فيه.'},
+ {s:'ما العلاقة بين كتلة ثقل البندول وزمنه الدوري؟',o:['لا علاقة بينهما','علاقة طردية','علاقة عكسية','يتضاعف الزمن الدوري بمضاعفة الكتلة'],why:'في صفوف الكتلة (50 و100 و200 g) لم يتغير الزمن الدوري، فهو مستقل عن الكتلة.'},
+ {s:'كيف يرتبط الزمن الدوري للبندول مع طوله؟',o:['يزداد الزمن الدوري بزيادة الطول','يقل الزمن الدوري بزيادة الطول','لا يتأثر الزمن الدوري بالطول','يتناسب الزمن الدوري عكسيًا مع الطول'],why:'من العلاقة T = 2π√(l/g) يزداد الزمن الدوري بزيادة الطول، وهو أيضًا ما لاحظتِه في جدول الأطوال.'},
+ {s:'ما المتغير الذي يؤثر في الزمن الدوري للبندول؟',o:['طول البندول فقط','كتلة الثقل فقط','السعة فقط','الطول والكتلة والسعة جميعها'],why:'الزمن الدوري يعتمد على طول البندول (وعلى g)، ولا يعتمد على الكتلة ولا على السعة.'},
+ {s:'أتم بندول 10 دورات في 20 s. ما تردده؟',o:['0.5 s⁻¹','2 s⁻¹','10 s⁻¹','20 s⁻¹'],why:'الزمن الدوري T = 20 ÷ 10 = 2 s، والتردد f = 1 ÷ T = 1 ÷ 2 = 0.5 s⁻¹.'},
+ {s:'بندول طوله 1.00 m وزمنه الدوري 2.01 s. ما قيمة g من العلاقة T = 2π√(l/g)؟',o:['9.8 m/s²','4.9 m/s²','19.6 m/s²','39.5 m/s²'],why:'g = 4π² l ÷ T² = 39.48 × 1.00 ÷ 4.04 ≈ 9.8 m/s².'},
+ {s:'لماذا يفضّل تكرار القياس ثلاث مرات أو أكثر لإيجاد التردد والزمن الدوري؟',o:['لتقليل أثر الأخطاء العشوائية بأخذ المتوسط','لأن الزمن الدوري يتغير في كل مرة','لأن ساعة الإيقاف تغيّر طول البندول','لزيادة سعة الحركة'],why:'قياس زمن 10 دورات يتأثر بسرعة استجابة اليد، وأخذ متوسط عدة محاولات يقلل هذا الخطأ.'},
+ {s:'متى يكون لثقل البندول أكبر طاقة حركية؟',o:['عند مروره بنقطة الاتزان','عند أقصى إزاحة له','عند نصف السعة','عند لحظة توقفه اللحظي'],why:'سرعة الثقل أكبر ما يمكن عند نقطة الاتزان (أخفض نقطة)، فتكون طاقته الحركية أكبر ما يمكن.'},
+ {s:'متى يكون لثقل البندول أكبر طاقة وضع؟',o:['عند أقصى إزاحة (أعلى نقطة)','عند مروره بنقطة الاتزان','عند منتصف المسافة بين الطرف والاتزان','تبقى ثابتة طوال الحركة'],why:'عند أقصى إزاحة يكون الثقل في أعلى ارتفاع له وسرعته صفر، فتكون طاقة وضعه أكبر ما يمكن.'},
+ {s:'ما سبب ظهور فرق بين قيمة g التي حسبتِها والقيمة المقبولة 9.8 m/s²؟',o:['خطأ في قياس الزمن أو الطول ومقاومة الهواء','أن g تتغير بتغير كتلة الثقل','أن g تتغير بتغير السعة','أن الخيط يغيّر قيمة g'],why:'g ثابتة لا تعتمد على البندول، والفرق يأتي من أخطاء القياس (الزمن والطول) ومقاومة الهواء.'},
+ {s:'كيف تكون حركة البندول مشابهة لحركة الموجة؟',o:['كلاهما حركة متكررة لها سعة وزمن دوري وتردد','كلاهما لا يتغير زمنه الدوري مع الطول','كلاهما ينقل مادة من مكان لآخر','كلاهما لا سعة له'],why:'حركة البندول اهتزازية متكررة، ولها سعة وزمن دوري وتردد كما في الموجة، ويظهر الشكل الموجي في منحنى الإزاحة مع الزمن.'},
+ {s:'ماذا تتوقعين لبندول طويل جدًا يتحرك يومًا كاملًا؟',o:['تقل سعته تدريجيًا حتى يتوقف','تزداد سعته مع الزمن','يزداد زمنه الدوري كل ساعة','يتضاعف تردده مع الزمن'],why:'تفقد الحركة طاقتها بسبب مقاومة الهواء والاحتكاك عند نقطة التعليق، فتتناقص السعة تدريجيًا حتى يتوقف البندول.'}
+];
+var qi=0,score=0;
+
+function cheer(p){return p>=100?'ما شاء الله! درجة كاملة، أنتِ متميزة 🌟':p>=90?'ممتاز! أنتِ قريبة جدًا من الدرجة الكاملة، واصلي 👏':p>=75?'جيد جدًا! بقي القليل، راجعي الأخطاء وستصلين 💪':p>=50?'أحسنتِ المحاولة! راجعي الأخطاء وأعيدي القسم وستتحسن نتيجتكِ 🌱':'لا تيأسي! كل محاولة تقرّبكِ من التميز، ابدئي بمراجعة الأخطاء ثم أعيدي المحاولة ✨'}
+
+function renderQ(){
+ var box=$('qs');
+ if(qi>=QS.length){box.innerHTML='';var p=Math.round(100*score/QS.length);$('qres').innerHTML='<div class="fb ok"><div class="big">نتيجتكِ: <bdi dir="ltr">'+score+' / '+QS.length+'</bdi></div><div class="cheer">'+cheer(p)+'</div><button class="btn" id="qre" style="margin-top:8px">إعادة الأسئلة</button></div>';
+  $('qre').onclick=function(){qi=0;score=0;$('qres').innerHTML='';renderQ()};return}
+ var q=QS[qi],opts=shuf(q.o.map(function(t,i){return {t:t,c:i===0}}));
+ var h='<div class="card" style="margin:0"><h3>'+L(q.s)+'</h3>';
+ opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+L(o.t)+'</button>'});
+ h+='<div id="qfb"></div></div>';box.innerHTML=h;
+ var btns=box.querySelectorAll('.opt'),locked=false;
+ btns.forEach(function(b,i){b.onclick=function(){if(locked)return;locked=true;var o=opts[i];
+  btns.forEach(function(x,k){x.disabled=true;if(opts[k].c)x.classList.add('ok')});
+  if(o.c){score++;b.classList.add('ok')}else b.classList.add('bad');
+  $('qfb').innerHTML='<div class="fb '+(o.c?'ok':'no')+'"><b>'+(o.c?'إجابة صحيحة. ':'الإجابة الصحيحة هي المظللة بالأخضر. ')+'</b>'+L(q.why)+'</div><button class="btn" id="nx">'+(qi<QS.length-1?'السؤال التالي':'عرض النتيجة')+'</button>';
+  $('nx').onclick=function(){qi++;renderQ()}}});
+}
+
+sel();draw(0,0);drawW();drawWA();renderQ();go(0);
+$('startBtn').onclick=function(){$('cover').classList.add('hide');window.scrollTo(0,0)};
+</script>
+</body>
+</html>
